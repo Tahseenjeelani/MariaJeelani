@@ -77,7 +77,7 @@ export function DemoModal({ project, onClose }: { project: Project; onClose: () 
         )}
         <footer className="demo-dialog-footer">
           <p>Explore what’s possible. These interfaces are presentation concepts.</p>
-          <Link href={`/work/${project.slug}`} onClick={onClose} className="text-link">
+          <Link href={`/portfolio/${project.slug}`} onClick={onClose} className="text-link">
             Read the case study <ArrowUpRight size={16} />
           </Link>
         </footer>

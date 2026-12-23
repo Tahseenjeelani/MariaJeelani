@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Logo, Monogram } from '@/components/ui/Logo';
+import { services } from '@/lib/services';
 
 export function Footer() {
   return (
@@ -19,20 +20,26 @@ export function Footer() {
           </div>
           <nav className="footer-links" aria-label="Footer navigation">
             <div>
-              <span>EXPLORE</span>
-              <Link href="/#home">Home</Link>
-              <Link href="/#services">Services</Link>
-              <Link href="/#portfolio">Portfolio</Link>
-              <Link href="/#about">About</Link>
+              <span>COMPANY</span>
+              <Link href="/about">About Us</Link>
+              <Link href="/contact">Contact</Link>
+              <Link href="/business-solutions">Business Solutions</Link>
             </div>
             <div>
-              <span>GET STARTED</span>
-              <Link href="/#contact">
+              <span>SERVICES</span>
+              {services.map((service) => (
+                <Link key={service.slug} href={`/services/${service.slug}`}>
+                  {service.navLabel}
+                </Link>
+              ))}
+            </div>
+            <div>
+              <span>EXPLORE</span>
+              <Link href="/portfolio">Portfolio</Link>
+              <Link href="/services">All Services</Link>
+              <Link href="/start-project">
                 Start a Project <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
-              <Link href="/#solutions">Business Solutions</Link>
-              <Link href="/#approach">Our Approach</Link>
-              <Link href="/#contact">Contact</Link>
             </div>
           </nav>
           <div className="footer-statement" aria-hidden="true">

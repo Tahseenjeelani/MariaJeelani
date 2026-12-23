@@ -78,11 +78,11 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            <Link href="#portfolio" className="button button-primary">
-              Explore Our Work <ArrowUpRight size={19} aria-hidden="true" />
+            <Link href="/services" className="button button-primary">
+              Explore Services <ArrowUpRight size={19} aria-hidden="true" />
             </Link>
-            <Link href="#contact" className="button button-outline hero-secondary">
-              Discuss Your Project <ArrowRight size={18} aria-hidden="true" />
+            <Link href="/portfolio" className="button button-outline hero-secondary">
+              View Portfolio <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </motion.div>
           <motion.p

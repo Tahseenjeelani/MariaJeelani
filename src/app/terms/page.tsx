@@ -63,7 +63,7 @@ export default function Terms() {
           </p>
           <h2>Questions</h2>
           <p>
-            Use the <Link href="/#contact">project enquiry form</Link> for questions about this
+            Use the <Link href="/contact">project enquiry form</Link> for questions about this
             website or its terms. No unverified contact information is published.
           </p>
         </div>

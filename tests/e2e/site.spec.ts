@@ -1,17 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('homepage renders, filters work and opens an interactive operations demo', async ({
+test('homepage renders featured projects and opens an interactive operations demo', async ({
   page,
 }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Maria Jeelani — Digital Solutions. Real Business Impact.');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Digital Solutions');
   await expect(page.getByRole('heading', { name: 'Business Operations PWA' })).toBeVisible();
-  await page.getByRole('button', { name: 'Platforms', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Business Operations PWA' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Communication Platform' })).toBeVisible();
-  await page.getByRole('button', { name: 'All projects' }).click();
   await page.getByRole('button', { name: 'Launch Business Operations PWA demo' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
@@ -24,19 +20,35 @@ test('homepage renders, filters work and opens an interactive operations demo', 
   await expect(dialog).toHaveCount(0);
 });
 
-test('theme switching persists and approach steps are interactive', async ({ page }) => {
+test('theme switching persists and approach steps are interactive on the About page', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await page.goto('/about');
   await page.getByRole('button', { name: '02 Strategize' }).click();
   await expect(page.getByRole('heading', { name: 'Clarity before complexity.' })).toBeVisible();
 });
 
-test('communication and education previews are explicitly local', async ({ page }) => {
-  await page.goto('/');
+test('portfolio filters, search and demos work', async ({ page }) => {
+  await page.goto('/portfolio');
+  const grid = page.locator('.project-grid');
+  await page.getByRole('button', { name: 'Platforms', exact: true }).click();
+  await expect(grid.getByRole('heading', { name: 'Business Operations PWA' })).toHaveCount(0);
+  await expect(grid.getByRole('heading', { name: 'Communication Platform' })).toBeVisible();
+  await page.getByRole('button', { name: 'All projects' }).click();
+  await expect(grid.getByRole('heading', { name: 'Business Operations PWA' })).toBeVisible();
+
+  await page.getByLabel('Search projects').fill('education portal');
+  await expect(grid.getByRole('heading', { name: 'Education Portal' })).toBeVisible();
+  await expect(grid.getByRole('heading', { name: 'Communication Platform' })).toHaveCount(0);
+  await page.getByLabel('Search projects').fill('');
+  await expect(grid.getByRole('heading', { name: 'Communication Platform' })).toBeVisible();
+
   await page.getByRole('button', { name: 'Launch Communication Platform demo' }).click();
   let dialog = page.getByRole('dialog');
   await dialog
@@ -55,8 +67,8 @@ test('communication and education previews are explicitly local', async ({ page 
   ).toBeVisible();
 });
 
-test('enquiry validates and saves a real sample submission', async ({ page }) => {
-  await page.goto('/');
+test('contact page enquiry validates and saves a real sample submission', async ({ page }) => {
+  await page.goto('/contact');
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByText('Please enter at least 2 characters.')).toBeVisible();
   await page.getByLabel('Full name').fill('Website Test');
@@ -68,6 +80,30 @@ test('enquiry validates and saves a real sample submission', async ({ page }) =>
   await page.waitForTimeout(3200);
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByRole('heading', { name: 'Good things start here.' })).toBeVisible();
+  await expect(page.getByText(/MJ-[A-F0-9]{8}/)).toBeVisible();
+  await expect(page.getByText(/Email notifications are not connected/)).toBeVisible();
+});
+
+test('start-a-project wizard validates, reviews and submits a real enquiry', async ({ page }) => {
+  await page.goto('/start-project?service=business-automation');
+  await expect(page.getByRole('radio', { name: 'Business automation' })).toBeChecked();
+  await page.getByRole('radio', { name: 'Website development' }).click();
+  await page
+    .getByLabel(/Project description/)
+    .fill('We need a new brochure website with an enquiry form for our services business.');
+  await page.getByRole('button', { name: 'Continue' }).first().click();
+  await page.getByLabel('Full name').fill('Wizard Test');
+  await page.getByLabel('Email address').fill('wizard@example.com');
+  await page.getByLabel('Business name').fill('Example Ltd');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Review your project brief' })).toBeVisible();
+  await expect(page.locator('.review-list').getByText('Website development')).toBeVisible();
+  await expect(page.getByText(/brochure website/)).toBeVisible();
+  await page.waitForTimeout(3200);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Thank you — your project brief is in.' }),
+  ).toBeVisible();
   await expect(page.getByText(/MJ-[A-F0-9]{8}/)).toBeVisible();
   await expect(page.getByText(/Email notifications are not connected/)).toBeVisible();
 });
@@ -85,25 +121,55 @@ test('guide is labelled as a local preview and provides useful replies', async (
   await page.getByRole('button', { name: 'Close MJ guide', exact: true }).first().click();
 });
 
-test('case studies, legal pages and metadata routes work', async ({ page, request }) => {
-  await page.goto('/work/business-operations');
+test('project pages, legacy redirect, legal pages and metadata routes work', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/portfolio/business-operations');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Business Operations PWA');
   await expect(
     page.getByText(
       'No verified business outcomes or performance statistics have been provided. This is a presentation concept, not a claim about a delivered client project.',
     ),
   ).toBeVisible();
+
+  await page.goto('/work/business-operations');
+  await expect(page).toHaveURL(/\/portfolio\/business-operations$/);
+
   await page.goto('/privacy');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Privacy policy');
   const robots = await request.get('/robots.txt');
   expect(await robots.text()).toContain('Sitemap: https://mariajeelani.com/sitemap.xml');
   const sitemap = await request.get('/sitemap.xml');
-  expect(await sitemap.text()).toContain('/work/education-portal');
+  const sitemapText = await sitemap.text();
+  expect(sitemapText).toContain('/portfolio/education-portal');
+  expect(sitemapText).toContain('/services/progressive-web-apps');
+  expect(sitemapText).toContain('/business-solutions');
+  expect(sitemapText).toContain('/start-project');
   const og = await request.get('/og-image.png');
   expect(og.status()).toBe(200);
 });
 
-test('mobile navigation works and layout does not overflow', async ({ page }) => {
+test('services dropdown, service pages and footer links lead to functional pages', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Services', exact: true }).click();
+  await page.getByRole('menuitem', { name: /Progressive Web Applications/ }).click();
+  await expect(page).toHaveURL(/\/services\/progressive-web-apps$/);
+  await expect(page.getByRole('heading', { name: 'Progressive Web Applications' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Home' }).first()).toBeVisible();
+
+  await page.goto('/services/business-automation');
+  await expect(page.getByRole('heading', { name: 'Business Process Automation' })).toBeVisible();
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Custom Software', exact: true }).click();
+  await expect(page).toHaveURL(/\/services\/custom-software$/);
+});
+
+test('mobile navigation expands services and layout does not overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -113,11 +179,13 @@ test('mobile navigation works and layout does not overflow', async ({ page }) =>
   expect(overflow).toBe(false);
   await page.getByRole('button', { name: 'Open menu' }).click();
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
+  await page.getByRole('button', { name: '02 Services' }).click();
   await page
     .getByRole('navigation', { name: 'Mobile navigation' })
-    .getByRole('link', { name: '02 Services' })
+    .getByRole('link', { name: 'Progressive Web Apps' })
     .click();
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toHaveCount(0);
+  await expect(page).toHaveURL(/\/services\/progressive-web-apps$/);
 });
 
 test('homepage has no critical or serious accessibility violations', async ({ page }) => {
@@ -148,35 +216,58 @@ test('homepage has no critical or serious accessibility violations', async ({ pa
   ).toEqual([]);
 });
 
-test('service links preselect the enquiry category', async ({ page }) => {
+test('homepage service links lead to detail pages that preselect the enquiry service', async ({
+  page,
+}) => {
   await page.goto('/');
   await page
     .locator('.service-card')
     .nth(1)
-    .getByRole('link', { name: 'Explore PWA Services' })
+    .getByRole('link', { name: 'Explore Progressive Web Applications service' })
     .click();
-  await expect(page.getByLabel('Service required')).toHaveValue('pwa');
+  await expect(page).toHaveURL(/\/services\/progressive-web-apps$/);
+  await page.getByRole('main').getByRole('link', { name: 'Start a Project' }).first().click();
+  await expect(page).toHaveURL(/\/start-project\?service=progressive-web-apps$/);
+  await expect(
+    page.getByRole('radio', { name: 'Progressive web application (PWA)' }),
+  ).toBeChecked();
 });
 
-test('homepage explains the business in five seconds: services, automation and solutions are discoverable', async ({
+test('homepage explains the business in five seconds: services, featured work and solutions are discoverable', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Explore Our Work' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Explore Services' })).toHaveAttribute(
     'href',
-    '#portfolio',
+    '/services',
   );
-  await expect(page.getByRole('link', { name: 'Discuss Your Project' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View Portfolio' }).first()).toHaveAttribute(
+    'href',
+    '/portfolio',
+  );
   await expect(
     page.getByRole('heading', { name: /What we can build for your business/ }),
   ).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Business Automation' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Business Process Automation' })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: /Solutions for real business challenges/ }),
   ).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Our portfolio/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Planned future services' })).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'Logistics & Supply Chain Solutions' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Featured projects/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View Full Portfolio' }).first()).toHaveAttribute(
+    'href',
+    '/portfolio',
+  );
+
+  await page.goto('/business-solutions');
+  await expect(page.getByRole('heading', { name: /Technology organised/ })).toBeVisible();
+  await expect(page.getByText('Coming Soon').first()).toBeVisible();
+
+  await page.goto('/about');
+  await expect(page.getByRole('heading', { name: 'About Maria Jeelani' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Our vision' })).toBeVisible();
+});
+
+test('contact page form preselects the service from a service link', async ({ page }) => {
+  await page.goto('/contact?category=pwa');
+  await expect(page.getByLabel('Service required')).toHaveValue('pwa');
 });

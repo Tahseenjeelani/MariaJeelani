@@ -60,7 +60,7 @@ export default function Privacy() {
           <p>
             Enquiry information should only be retained as long as needed for the project discussion
             and any applicable obligations. To request access, correction or deletion, use the{' '}
-            <Link href="/#contact">project enquiry form</Link> and identify the relevant request or
+            <Link href="/contact">project enquiry form</Link> and identify the relevant request or
             enquiry reference. No separate contact address is published until it has been supplied
             and verified.
           </p>

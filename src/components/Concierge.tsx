@@ -128,7 +128,7 @@ export function Concierge() {
                 ))}
               </div>
             )}
-            <Link href="/#contact" className="guide-contact" onClick={() => setOpen(false)}>
+            <Link href="/start-project" className="guide-contact" onClick={() => setOpen(false)}>
               Start a project <ArrowUpRight size={15} />
             </Link>
             <form onSubmit={submit} className="guide-form">
