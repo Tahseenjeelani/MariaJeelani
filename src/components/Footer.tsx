@@ -10,35 +10,37 @@ export function Footer() {
           <div className="footer-brand">
             <Logo footer />
             <p>
-              Thoughtful design. Practical engineering.
+              Websites, progressive web applications,
               <br />
-              Extraordinary possibilities.
+              custom business software and automation
+              <br />
+              for growing businesses.
             </p>
           </div>
-          <div className="footer-links">
+          <nav className="footer-links" aria-label="Footer navigation">
             <div>
               <span>EXPLORE</span>
-              <Link href="/#work">Selected work</Link>
-              <Link href="/#services">Our services</Link>
-              <Link href="/#about">About MJ</Link>
+              <Link href="/#home">Home</Link>
+              <Link href="/#services">Services</Link>
+              <Link href="/#portfolio">Portfolio</Link>
+              <Link href="/#about">About</Link>
             </div>
             <div>
-              <span>LET’S CONNECT</span>
+              <span>GET STARTED</span>
               <Link href="/#contact">
-                Start a project <ArrowUpRight size={14} />
+                Start a Project <ArrowUpRight size={14} aria-hidden="true" />
               </Link>
-              <Link href="/#approach">Our approach</Link>
-              <Link href="/#contact">
-                Project enquiries <ArrowUpRight size={14} />
-              </Link>
+              <Link href="/#solutions">Business Solutions</Link>
+              <Link href="/#approach">Our Approach</Link>
+              <Link href="/#contact">Contact</Link>
             </div>
-          </div>
-          <div className="footer-statement">
+          </nav>
+          <div className="footer-statement" aria-hidden="true">
             <Monogram />
             <span>
-              Ideas without limits.
+              Digital solutions.
               <br />
-              <strong>Digital by design.</strong>
+              <strong>Real business impact.</strong>
             </span>
           </div>
         </div>
@@ -46,9 +48,9 @@ export function Footer() {
           <p>© {new Date().getUTCFullYear()} Maria Jeelani. All rights reserved.</p>
           <div>
             <Link href="/privacy">Privacy policy</Link>
-            <Link href="/terms">Terms & conditions</Link>
+            <Link href="/terms">Terms &amp; conditions</Link>
             <a href="#main-content" className="back-top">
-              Back to top <ArrowUpRight size={13} />
+              Back to top <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           </div>
         </div>

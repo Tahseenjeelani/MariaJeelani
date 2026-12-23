@@ -1,8 +1,8 @@
 export const site = {
   name: 'Maria Jeelani',
-  title: 'Maria Jeelani — Beyond the ordinary.',
+  title: 'Maria Jeelani — Digital Solutions. Real Business Impact.',
   description:
-    'MJ Digital transforms ambitious ideas into beautiful digital experiences, progressive web applications and powerful business solutions.',
+    'Maria Jeelani builds websites, progressive web applications (PWAs), custom business software and business automation that streamline operations and help businesses grow.',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://mariajeelani.com').replace(/\/$/, ''),
 };
 

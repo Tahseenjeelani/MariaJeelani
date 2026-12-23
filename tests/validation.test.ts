@@ -32,5 +32,5 @@ test('guide validates message length and history', () => {
 test('local guide is explicit about AI and future logistics', () => {
   assert.match(getLocalReply('Is AI connected?'), /not a live AI service/);
   assert.match(getLocalReply('Can I order logistics?'), /not operational/);
-  assert.match(getLocalReply('What services do you offer?'), /bespoke websites/);
+  assert.match(getLocalReply('What services do you offer?'), /website development/);
 });

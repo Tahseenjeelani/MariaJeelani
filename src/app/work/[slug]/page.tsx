@@ -34,8 +34,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   return (
     <main id="main-content" className={`case-study project-${project.color}`}>
       <div className="container">
-        <Link href="/#work" className="back-link">
-          <ArrowLeft size={17} /> Back to selected work
+        <Link href="/#portfolio" className="back-link">
+          <ArrowLeft size={17} /> Back to portfolio
         </Link>
         <div className="case-heading">
           <div>
@@ -45,12 +45,17 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               <span>.</span>
             </h1>
             <p>{project.description}</p>
+            <p className="case-problem-line">
+              <strong>Business problem:</strong> {project.businessProblem}
+            </p>
           </div>
           <div className="case-meta">
             <span>PROJECT CATEGORY</span>
             <strong>{project.category}</strong>
             <span>CONTENT STATUS</span>
             <strong>Clearly labelled concept / sample data</strong>
+            <span>INTERACTIVE DEMONSTRATION</span>
+            <strong>Available on this page — fictional sample data only</strong>
           </div>
         </div>
         <div className="case-hero">
@@ -123,13 +128,13 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </h2>
           </div>
           <Link href={`/work/${next.slug}`} className="button button-primary">
-            Next project <ArrowRight size={18} />
+            View next project <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
         <div className="case-cta">
           <p>Have a problem worth solving?</p>
           <Link href="/#contact" className="text-link">
-            Start a project <ArrowUpRight size={19} />
+            Start a Project <ArrowUpRight size={19} aria-hidden="true" />
           </Link>
         </div>
       </div>

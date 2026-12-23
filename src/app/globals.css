@@ -9,8 +9,8 @@
   --surface-2: #13141c;
   --surface-3: #1a1b25;
   --text: #f4f3f7;
-  --muted: #a2a1ad;
-  --subtle: #858392;
+  --muted: #b5b4c1;
+  --subtle: #9e9dab;
   --border: #24242f;
   --accent: #a88bfa;
   --accent-rgb: 168, 139, 250;
@@ -29,13 +29,13 @@
   --surface-2: #f0eff6;
   --surface-3: #e8e6f0;
   --text: #181824;
-  --muted: #625f71;
-  --subtle: #6f6b7e;
+  --muted: #55536a;
+  --subtle: #605d73;
   --border: #e1dfeb;
   --accent: #7651db;
   --accent-rgb: 118, 81, 219;
   --cyan: #087e9b;
-  --mint: #19865f;
+  --mint: #147050;
   --blue: #386fd2;
   --header: rgba(248, 248, 252, 0.9);
   --shadow: 0 20px 80px rgba(50, 35, 90, 0.1);
@@ -45,15 +45,15 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 105px;
+  scroll-padding-top: 92px;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -304,7 +304,7 @@ img {
   border-color: var(--border);
 }
 .header-inner {
-  height: 86px;
+  height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -406,7 +406,7 @@ img {
 }
 .hero-eyebrow {
   margin-bottom: 22px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.4px;
   color: #e2e0eb;
   gap: 8px;
@@ -416,10 +416,10 @@ img {
   margin-left: 2px;
 }
 .hero h1 {
-  font-size: clamp(65px, 5.8vw, 84px);
-  font-weight: 500;
-  line-height: 1.045;
-  letter-spacing: -5px;
+  font-size: clamp(52px, 5.4vw, 78px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -3px;
 }
 .hero-period {
   color: var(--accent);
@@ -432,9 +432,9 @@ img {
 }
 .hero-description {
   color: var(--muted);
-  max-width: 395px;
-  font-size: 14px;
-  line-height: 1.85;
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.8;
   margin-top: 22px;
 }
 .hero-actions {
@@ -5010,4 +5010,633 @@ img {
   .button:hover {
     transform: none;
   }
+}
+
+/* ==========================================================================
+   UI/UX refinement layer
+   Clearer customer journey (Services -> Portfolio -> Business Solutions),
+   descriptive headings, active navigation state, larger readable type and
+   accessible touch targets. The original design tokens, palette, sculpture
+   and component styles above are preserved; these rules refine them.
+   ========================================================================== */
+
+/* Anchor targets clear the sticky header */
+section[id] {
+  scroll-margin-top: 92px;
+}
+
+/* Primary navigation: active-section indicator + comfortable targets */
+.desktop-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 2px;
+  font-size: 14px;
+}
+.desktop-nav a::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.desktop-nav a:hover::after,
+.desktop-nav a.is-active::after {
+  transform: scaleX(1);
+}
+.desktop-nav a.is-active {
+  color: var(--text);
+}
+.mobile-nav a.is-active {
+  color: var(--accent);
+}
+
+/* Buttons: slightly larger type for scanning */
+.button {
+  font-size: 14px;
+}
+
+/* Hero: secondary CTA is a real outlined button, plus a plain-language note */
+.hero-secondary {
+  min-height: 52px;
+}
+.hero-audience {
+  margin-top: 18px;
+  max-width: 460px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--subtle);
+}
+.sculpture-toggle {
+  min-height: 44px;
+}
+
+/* Concrete capability strip (links to Services) */
+.capability-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+.capability-item a {
+  transition: color 0.2s;
+}
+.capability-item a:hover {
+  color: var(--text);
+}
+
+/* Section asides: readable supporting text */
+.section-heading-aside p {
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+/* Services: four available services, equal-height cards with bottom CTA */
+.service-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+.service-card > p {
+  min-height: 0;
+  font-size: 13.5px;
+}
+.service-card .service-benefit {
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text);
+}
+.service-card ul {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.service-card li {
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.service-link {
+  min-height: 48px;
+}
+.service-cyan .service-top svg {
+  color: var(--cyan);
+}
+.service-cyan li > span {
+  background: var(--cyan);
+}
+.service-cyan .service-visual::before {
+  background: radial-gradient(ellipse, rgba(117, 228, 245, 0.13), transparent 65%);
+}
+
+/* Planned future services: clearly separated and badged Coming Soon */
+.future-services {
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.future-services-heading h3 {
+  margin: 14px 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+.future-services-heading p {
+  max-width: 640px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--accent);
+}
+.coming-soon-badge > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.future-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+.future-service-card {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.future-service-card svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+.future-service-card h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+}
+.future-service-card p {
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Portfolio: richer cards with problem, status and distinct actions */
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+.project-info {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.project-info p {
+  font-size: 10px;
+}
+.project-info h3 {
+  font-size: 17px;
+}
+.project-status {
+  padding: 5px 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  color: var(--accent);
+}
+.project-description {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.project-problem {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.project-problem strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.project-tech {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--subtle);
+}
+.project-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.project-actions .button {
+  flex: 1;
+  min-height: 48px;
+  padding-inline: 12px;
+}
+.work-filters button {
+  min-height: 42px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+}
+.sample-note {
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Business solutions */
+.solutions-section {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+.solution-grid > div {
+  height: 100%;
+  grid-column: span 2;
+}
+.solution-grid > div:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.solution-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+.solution-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  transform: translateY(-3px);
+}
+.solution-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.solution-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+}
+.solution-status {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--mint);
+}
+.solution-status.is-coming-soon {
+  color: var(--accent);
+}
+.solution-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.solution-card p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.solution-link {
+  margin-top: auto;
+  padding-top: 16px;
+  min-height: 44px;
+  align-items: center;
+}
+
+/* Contact form readability */
+.field label {
+  font-size: 13px;
+}
+.field input,
+.field select,
+.field textarea {
+  font-size: 15px;
+}
+.field-hint {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--subtle);
+}
+.form-intro {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.form-intro a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Case study: business-problem line under the heading */
+.case-problem-line {
+  margin-top: 16px;
+}
+.case-problem-line strong {
+  color: var(--text);
+}
+
+/* --- Refinement responsive rules (after the original breakpoints) --- */
+@media (max-width: 1199px) {
+  .desktop-nav {
+    gap: 20px;
+  }
+  .hero h1 {
+    font-size: 62px;
+  }
+  .hero-description {
+    font-size: 15px;
+  }
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 959px) {
+  .hero h1 {
+    font-size: 52px;
+    letter-spacing: -2.5px;
+  }
+  .hero-description {
+    font-size: 15px;
+    max-width: 430px;
+  }
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service-card > p {
+    min-height: 0;
+    font-size: 13px;
+  }
+  .service-card li {
+    font-size: 12px;
+  }
+  .solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .solution-grid > div,
+  .solution-grid > div:nth-child(4) {
+    grid-column: auto;
+  }
+  .future-service-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-heading-aside p {
+    font-size: 13.5px;
+  }
+  .project-info p {
+    font-size: 9px;
+  }
+  .project-info h3 {
+    font-size: 15px;
+  }
+}
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 82px;
+  }
+  section[id] {
+    scroll-margin-top: 82px;
+  }
+  .header-cta {
+    display: none;
+  }
+  .mobile-menu-toggle,
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 11vw, 58px);
+    letter-spacing: -2px;
+    line-height: 1.08;
+  }
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.75;
+    max-width: 100%;
+  }
+  .hero-eyebrow {
+    flex-wrap: wrap;
+    font-size: 9.5px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .button {
+    width: 100%;
+    min-height: 50px;
+    font-size: 14px;
+  }
+  .hero-visual {
+    height: 320px;
+    margin-top: 4px;
+  }
+  .visual-coordinate,
+  .visual-caption {
+    display: none;
+  }
+  .capability-strip {
+    overflow-x: auto;
+  }
+  .service-grid,
+  .solution-grid {
+    grid-template-columns: 1fr;
+  }
+  .solution-grid > div,
+  .solution-grid > div:nth-child(4) {
+    grid-column: auto;
+  }
+  .service-card > p {
+    font-size: 14px;
+  }
+  .service-card .service-benefit {
+    font-size: 14px;
+  }
+  .service-card li {
+    font-size: 13px;
+  }
+  .service-link {
+    min-height: 48px;
+    font-size: 13px;
+  }
+  .future-services {
+    padding: 20px;
+  }
+  .project-description {
+    font-size: 14.5px;
+  }
+  .project-problem {
+    font-size: 14px;
+  }
+  .project-actions .button {
+    min-height: 48px;
+    font-size: 13px;
+  }
+  .work-filters button {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .field label {
+    font-size: 13px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+  .button {
+    min-height: 48px;
+  }
+}
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 42px;
+  }
+  .hero-actions .button {
+    font-size: 13px;
+  }
+}
+
+/* --- Tablet breakpoint fixes (768-959px) + form intro --- */
+.form-intro {
+  display: block;
+}
+@media (max-width: 959px) {
+  /* Five-item desktop nav + CTA crowd the header on tablets: use the
+     labelled mobile menu from 960px downwards instead. */
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+  }
+  .mobile-nav {
+    display: flex;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 15px 20px 22px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 22px;
+  }
+  .mobile-nav a > span {
+    font-size: 9px;
+    color: var(--accent);
+  }
+  .mobile-nav a > svg {
+    margin-left: auto;
+    color: var(--accent);
+  }
+  /* Remove the negative hero-visual margins that bleed past the viewport
+     on tablet widths (the sculpture stage still bleeds inside the hero). */
+  .hero-visual {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  /* Capability strip scrolls horizontally instead of clipping its last item. */
+  .capability-strip {
+    overflow-x: auto;
+  }
+  .capability-strip .container {
+    width: max-content;
+    min-width: calc(100% - 56px);
+  }
+}
+@media (max-width: 767px) {
+  .mobile-nav {
+    top: 74px;
+  }
+  .capability-strip .container {
+    min-width: calc(100% - 40px);
+  }
+}
+@media (max-width: 959px) {
+  /* The two card actions do not fit side-by-side in a narrow 3-column
+     portfolio card on tablets; stack them full-width instead. */
+  .project-actions {
+    flex-direction: column;
+  }
+  .project-actions .button {
+    width: 100%;
+  }
+}
+
+/* Slightly looser tracking on card titles so word spaces stay clear */
+.service-card h3 {
+  letter-spacing: -0.3px;
+}
+.project-info h3 {
+  letter-spacing: -0.1px;
 }

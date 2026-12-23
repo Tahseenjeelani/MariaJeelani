@@ -60,21 +60,20 @@ export function Approach() {
     <section id="approach" className="section approach-section" aria-labelledby="approach-heading">
       <div className="container">
         <Reveal>
-          <SectionLabel number="03">OUR APPROACH</SectionLabel>
+          <SectionLabel number="04">OUR APPROACH</SectionLabel>
         </Reveal>
         <Reveal className="section-heading">
           <div>
             <h2 id="approach-heading">
-              Good work isn’t magic.
+              How we work,
               <br />
-              <span className="text-muted">It’s a thoughtful process.</span>
+              <span className="text-muted">from idea to launch.</span>
             </h2>
           </div>
           <div className="section-heading-aside">
             <p>
-              Business first. Technology second.
-              <br />
-              Every step has a purpose.
+              A clear six-step process. Business first, technology second — so you always know what
+              is happening and why.
             </p>
           </div>
         </Reveal>
@@ -106,8 +105,12 @@ export function Approach() {
                 transition={{ duration: 0.22 }}
               >
                 <div className="approach-detail-top">
-                  <span>THE PROCESS / 0{active + 1}</span>
-                  <span className="approach-spark">✳</span>
+                  <span>
+                    STEP 0{active + 1} — {steps[active].title.toUpperCase()}
+                  </span>
+                  <span className="approach-spark" aria-hidden="true">
+                    ✳
+                  </span>
                 </div>
                 <h3>{steps[active].subtitle}</h3>
                 <p>{steps[active].description}</p>

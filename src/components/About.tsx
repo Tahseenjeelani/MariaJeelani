@@ -30,25 +30,27 @@ export function About() {
     <section id="about" className="section about-section" aria-labelledby="about-heading">
       <div className="container">
         <Reveal>
-          <SectionLabel number="04">WHY MARIA JEELANI</SectionLabel>
+          <SectionLabel number="05">ABOUT MARIA JEELANI</SectionLabel>
         </Reveal>
         <div className="about-grid">
           <Reveal className="about-intro">
             <h2 id="about-heading">
-              Ambitious by nature.
+              A digital solutions company
               <br />
-              <span className="text-muted">Intentional by design.</span>
+              <span className="text-muted">for growing businesses.</span>
             </h2>
             <p>
-              We’re Maria Jeelani, an emerging digital solutions company with a simple belief:
-              technology should make real things better.
+              Maria Jeelani is an emerging digital solutions company. We help startups, SMEs and
+              established businesses work more efficiently with websites, progressive web
+              applications, custom business software and automation.
             </p>
             <p>
-              MJ Digital is where thoughtful design meets practical engineering. We create digital
-              experiences and business tools that are useful, distinctive and built to last.
+              Our belief is simple: technology should make real things better. That means starting
+              with your business problem, keeping the solution practical, and building something
+              your team can actually use and maintain.
             </p>
             <a href="#contact" className="text-link">
-              Let’s make something meaningful <ArrowUpRight size={18} />
+              Discuss your project <ArrowUpRight size={18} />
             </a>
             <div className="about-signature">
               <Monogram />
@@ -76,11 +78,14 @@ export function About() {
             <Monogram />
           </div>
           <div>
-            <span>THE NEXT CHAPTER / FUTURE DIVISION</span>
+            <span>THE NEXT CHAPTER / PLANNED FUTURE SERVICES</span>
             <h3>
-              MJ Logistics<span>.</span>
+              Future logistics &amp; business services<span>.</span>
             </h3>
-            <p>A new direction, thoughtfully in the making.</p>
+            <p>
+              Logistics &amp; supply chain solutions and business &amp; administrative services are
+              planned for the future. They are not operational yet.
+            </p>
           </div>
           <div className="coming-soon">
             <span /> COMING SOON <ArrowUpRight size={17} />
