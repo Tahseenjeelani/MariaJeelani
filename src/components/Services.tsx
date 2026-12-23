@@ -4,101 +4,20 @@ import {
   ArrowUpRight,
   Braces,
   Code2,
-  Globe2,
   Layers3,
   MousePointer2,
   Sparkles,
-  Truck,
   Workflow,
-  Briefcase,
 } from 'lucide-react';
+import { services } from '@/lib/services';
 import { Reveal, SectionLabel } from '@/components/ui/Reveal';
 
-const services = [
-  {
-    number: '01',
-    title: 'Website Development',
-    description:
-      'Professional, responsive websites designed to establish credibility, attract customers and generate enquiries.',
-    benefit: 'A credible online presence that turns visitors into enquiries.',
-    capabilities: [
-      'Responsive, mobile-first design',
-      'Clear calls to action',
-      'Fast, accessible & SEO-ready',
-    ],
-    category: 'website',
-    cta: 'Explore Website Services',
-    color: 'violet',
-    icon: Globe2,
-    visual: 'web' as const,
-  },
-  {
-    number: '02',
-    title: 'Progressive Web Applications',
-    description:
-      'Installable web applications that provide an app-like experience across supported devices, without traditional app-store distribution.',
-    benefit: 'App-like convenience for customers and teams, without app-store friction.',
-    capabilities: [
-      'App-like experience in the browser',
-      'Built around real workflows',
-      'Works across phones, tablets & desktops',
-    ],
-    category: 'pwa',
-    cta: 'Explore PWA Services',
-    color: 'mint',
-    icon: Layers3,
-    visual: 'app' as const,
-  },
-  {
-    number: '03',
-    title: 'Custom Business Software',
-    description:
-      'Tailored applications designed around your specific business processes, workflows and operational requirements.',
-    benefit: 'One system shaped to how your business actually works — not the other way round.',
-    capabilities: [
-      'Requirements-led scoping',
-      'Custom workflows & reporting',
-      'Maintainable, scalable foundations',
-    ],
-    category: 'software',
-    cta: 'Explore Business Software',
-    color: 'blue',
-    icon: Braces,
-    visual: 'flow' as const,
-  },
-  {
-    number: '04',
-    title: 'Business Automation',
-    description:
-      'Digital workflows that reduce repetitive manual tasks, improve accuracy and increase operational efficiency.',
-    benefit: 'Less time re-typing, chasing and compiling — more time on the real work.',
-    capabilities: [
-      'Digitise repetitive manual steps',
-      'Connect existing tools & data',
-      'Clear approvals & audit trails',
-    ],
-    category: 'workflow',
-    cta: 'Explore Automation',
-    color: 'cyan',
-    icon: Workflow,
-    visual: 'automation' as const,
-  },
-];
-
-const futureServices = [
-  {
-    title: 'Logistics & Supply Chain Solutions',
-    description:
-      'Planned services to support shipment coordination, tracking and supply-chain operations. This division is not operational yet.',
-    icon: Truck,
-  },
-  {
-    title: 'Business & Administrative Services',
-    description:
-      'Planned business administration support to help organisations run day-to-day operations more efficiently. Not yet operational.',
-    icon: Briefcase,
-  },
-];
+const visualBySlug: Record<string, 'web' | 'app' | 'flow' | 'automation'> = {
+  'website-development': 'web',
+  'progressive-web-apps': 'app',
+  'custom-software': 'flow',
+  'business-automation': 'automation',
+};
 
 export function Services() {
   return (
@@ -120,25 +39,25 @@ export function Services() {
               Four services available now — each designed around a practical business problem, not a
               technology trend.
             </p>
-            <Link href="#portfolio" className="text-link">
-              See examples in our portfolio <ArrowRight size={17} aria-hidden="true" />
+            <Link href="/services" className="text-link">
+              Compare all services <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </Reveal>
         <div className="service-grid">
           {services.map((service, index) => (
-            <Reveal key={service.number} delay={index * 0.08}>
+            <Reveal key={service.slug} delay={index * 0.08}>
               <article className={`service-card service-${service.color}`}>
                 <div className="service-top">
-                  <span>{service.number} / AVAILABLE NOW</span>
+                  <span>0{index + 1} / AVAILABLE NOW</span>
                   <service.icon size={23} strokeWidth={1.4} aria-hidden="true" />
                 </div>
-                <ServiceVisual type={service.visual} />
+                <ServiceVisual type={visualBySlug[service.slug]} />
                 <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <p className="service-benefit">{service.benefit}</p>
+                <p>{service.summary}</p>
+                <p className="service-benefit">{service.benefits[0]}</p>
                 <ul aria-label={`${service.title} includes`}>
-                  {service.capabilities.map((item) => (
+                  {service.features.slice(0, 3).map((item) => (
                     <li key={item}>
                       <span aria-hidden="true" />
                       {item}
@@ -146,53 +65,22 @@ export function Services() {
                   ))}
                 </ul>
                 <Link
-                  href={`/?category=${service.category}#contact`}
+                  href={`/services/${service.slug}`}
                   className="service-link"
-                  aria-label={`${service.cta} — enquire about ${service.title}`}
+                  aria-label={`Explore ${service.title} service`}
                 >
-                  {service.cta} <ArrowUpRight size={19} aria-hidden="true" />
+                  Explore Service <ArrowUpRight size={19} aria-hidden="true" />
                 </Link>
               </article>
             </Reveal>
           ))}
         </div>
 
-        <Reveal className="future-services">
-          <div className="future-services-heading">
-            <span className="coming-soon-badge">
-              <span aria-hidden="true" /> COMING SOON
-            </span>
-            <h3>Planned future services</h3>
-            <p>
-              These services are in development and are not available to order yet. We are sharing
-              them early so you know where Maria Jeelani is heading.
-            </p>
-          </div>
-          <div className="future-service-grid">
-            {futureServices.map((service) => (
-              <article className="future-service-card" key={service.title}>
-                <service.icon size={24} strokeWidth={1.4} aria-hidden="true" />
-                <div>
-                  <h4>{service.title}</h4>
-                  <p>{service.description}</p>
-                  <Link
-                    href="/?category=other#contact"
-                    className="text-link"
-                    aria-label={`Register your interest in ${service.title}`}
-                  >
-                    Register your interest <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Reveal>
-
         <Reveal className="service-bottom">
           <span>
             <Sparkles size={17} aria-hidden="true" /> Not sure which service you need?
           </span>
-          <Link href="/?category=other#contact" className="text-link">
+          <Link href="/start-project?category=other" className="text-link">
             Describe your problem and we’ll advise <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </Reveal>
