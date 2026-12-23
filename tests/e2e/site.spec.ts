@@ -5,14 +5,14 @@ test('homepage renders, filters work and opens an interactive operations demo', 
   page,
 }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Maria Jeelani — Beyond the ordinary.');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Beyond the');
+  await expect(page).toHaveTitle('Maria Jeelani — Digital Solutions. Real Business Impact.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Digital Solutions');
   await expect(page.getByRole('heading', { name: 'Business Operations PWA' })).toBeVisible();
   await page.getByRole('button', { name: 'Platforms', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Business Operations PWA' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Communication Platform' })).toBeVisible();
-  await page.getByRole('button', { name: 'All work' }).click();
-  await page.getByRole('button', { name: 'Try Business Operations PWA interactive demo' }).click();
+  await page.getByRole('button', { name: 'All projects' }).click();
+  await page.getByRole('button', { name: 'Launch Business Operations PWA demo' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Complaints', exact: true }).click();
@@ -37,7 +37,7 @@ test('theme switching persists and approach steps are interactive', async ({ pag
 
 test('communication and education previews are explicitly local', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try Communication Platform interactive demo' }).click();
+  await page.getByRole('button', { name: 'Launch Communication Platform demo' }).click();
   let dialog = page.getByRole('dialog');
   await dialog
     .getByRole('textbox', { name: 'Message to sample conversation' })
@@ -45,7 +45,7 @@ test('communication and education previews are explicitly local', async ({ page 
   await dialog.getByRole('button', { name: 'Send sample message' }).click();
   await expect(dialog.getByText('A local test message', { exact: true })).toBeVisible();
   await dialog.getByRole('button', { name: 'Close demo' }).click();
-  await page.getByRole('button', { name: 'Try Education Portal interactive demo' }).click();
+  await page.getByRole('button', { name: 'Launch Education Portal demo' }).click();
   dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: 'Mark lesson complete' }).click();
   await expect(dialog.getByText('Lesson complete — 100%')).toBeVisible();
@@ -59,11 +59,11 @@ test('enquiry validates and saves a real sample submission', async ({ page }) =>
   await page.goto('/');
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByText('Please enter at least 2 characters.')).toBeVisible();
-  await page.getByLabel('Your name').fill('Website Test');
+  await page.getByLabel('Full name').fill('Website Test');
   await page.getByLabel('Email address').fill('test@example.com');
-  await page.getByLabel('Project category').selectOption('website');
+  await page.getByLabel('Service required').selectOption('website');
   await page
-    .getByLabel('What are you thinking?')
+    .getByLabel('Project description')
     .fill('Automated sample enquiry to verify the website form and local storage.');
   await page.waitForTimeout(3200);
   await page.getByRole('button', { name: 'Send enquiry' }).click();
@@ -77,7 +77,11 @@ test('guide is labelled as a local preview and provides useful replies', async (
   await page.getByRole('button', { name: 'Open MJ guide' }).click();
   await expect(page.getByText('LOCAL PREVIEW / AI NOT CONNECTED')).toBeVisible();
   await page.getByRole('button', { name: 'What do you offer?' }).click();
-  await expect(page.getByText(/MJ Digital focuses on bespoke websites/)).toBeVisible();
+  await expect(
+    page.getByText(
+      /website development, progressive web applications, custom business software and business automation/,
+    ),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Close MJ guide', exact: true }).first().click();
 });
 
@@ -149,7 +153,30 @@ test('service links preselect the enquiry category', async ({ page }) => {
   await page
     .locator('.service-card')
     .nth(1)
-    .getByRole('link', { name: 'Let’s build something' })
+    .getByRole('link', { name: 'Explore PWA Services' })
     .click();
-  await expect(page.getByLabel('Project category')).toHaveValue('pwa');
+  await expect(page.getByLabel('Service required')).toHaveValue('pwa');
+});
+
+test('homepage explains the business in five seconds: services, automation and solutions are discoverable', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Explore Our Work' })).toHaveAttribute(
+    'href',
+    '#portfolio',
+  );
+  await expect(page.getByRole('link', { name: 'Discuss Your Project' }).first()).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /What we can build for your business/ }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Business Automation' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Solutions for real business challenges/ }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Our portfolio/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Planned future services' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Logistics & Supply Chain Solutions' }),
+  ).toBeVisible();
 });

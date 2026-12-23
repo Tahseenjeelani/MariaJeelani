@@ -9,6 +9,7 @@ export type Project = {
   filter: string;
   color: string;
   description: string;
+  businessProblem: string;
   problem: string;
   requirements: string[];
   solution: string;
@@ -29,7 +30,9 @@ export const projects: Project[] = [
     filter: 'Applications',
     color: 'violet',
     description:
-      'A more connected way to manage the everyday. One considered workspace for the work that keeps a business moving.',
+      'A business operations web application that brings complaints, inventory, operational records and audit history into one workspace.',
+    businessProblem:
+      'Operational information scattered across spreadsheets, messages and disconnected tools, making it hard to see what needs attention.',
     problem:
       'Operational information can become scattered across conversations, spreadsheets and disconnected tools. This concept explores a clearer home for everyday business workflows.',
     requirements: [
@@ -64,7 +67,9 @@ export const projects: Project[] = [
     filter: 'Platforms',
     color: 'mint',
     description:
-      'Make space for meaningful conversations. A focused communication workspace designed around the way people work together.',
+      'A team communication platform for conversations, follow-ups and shared context — presented with fictional sample data.',
+    businessProblem:
+      'Conversations split across different tools lose context, and customer or team follow-ups are easy to miss.',
     problem:
       'Important conversations can lose context when they are split between tools. This concept explores a unified, intentional communication experience.',
     requirements: [
@@ -99,7 +104,9 @@ export const projects: Project[] = [
     filter: 'Platforms',
     color: 'blue',
     description:
-      'Learning that feels a little more human. A considered digital space for courses, conversations and shared knowledge.',
+      'An education portal concept for courses, learning progress and student communication, using fictional sample data.',
+    businessProblem:
+      'Courses, materials and messages spread across channels, leaving learners unsure what to do next.',
     problem:
       'Learning resources and student communication can become disconnected. This concept explores a single, approachable place to find the next learning step.',
     requirements: [

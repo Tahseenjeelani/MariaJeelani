@@ -9,40 +9,41 @@ import { ProjectPreview } from '@/components/ProjectPreview';
 import { Reveal, SectionLabel } from '@/components/ui/Reveal';
 import { DemoModal } from '@/components/DemoModal';
 
-const filters = ['All work', 'Applications', 'Platforms'];
+const filters = ['All projects', 'Applications', 'Platforms'];
 
 export function Work() {
-  const [filter, setFilter] = useState('All work');
+  const [filter, setFilter] = useState('All projects');
   const [demo, setDemo] = useState<ProjectSlug | null>(null);
-  const visible = projects.filter((project) => filter === 'All work' || project.filter === filter);
+  const visible = projects.filter(
+    (project) => filter === 'All projects' || project.filter === filter,
+  );
 
   return (
-    <section id="work" className="section work-section" aria-labelledby="work-heading">
+    <section id="portfolio" className="section work-section" aria-labelledby="work-heading">
       <div className="container">
         <Reveal>
-          <SectionLabel number="01">SELECTED WORK</SectionLabel>
+          <SectionLabel number="02">PORTFOLIO</SectionLabel>
         </Reveal>
         <Reveal className="section-heading work-heading">
           <div>
             <h2 id="work-heading">
-              Good ideas.
+              Our portfolio,
               <br />
-              <span className="text-muted">Extraordinary execution.</span>
+              <span className="text-muted">in action.</span>
             </h2>
           </div>
           <div className="section-heading-aside">
             <p>
-              A glimpse into what we can build.
-              <br />
-              Real categories. Thoughtful possibilities.
+              Try each demonstration in your browser to see how a website, web application or custom
+              platform could work for your business.
             </p>
             <a href="#project-grid" className="text-link">
-              Explore the possibilities <ArrowDownRightIcon />
+              Browse the projects <ArrowDownRightIcon />
             </a>
           </div>
         </Reveal>
         <Reveal className="work-toolbar">
-          <div className="work-filters" role="group" aria-label="Filter selected work">
+          <div className="work-filters" role="group" aria-label="Filter portfolio projects">
             {filters.map((item) => (
               <button
                 key={item}
@@ -52,12 +53,12 @@ export function Work() {
                 aria-pressed={filter === item}
               >
                 {item}
-                {item === 'All work' && <span>03</span>}
+                {item === 'All projects' && <span>03</span>}
               </button>
             ))}
           </div>
           <span className="sample-note">
-            <span /> CONCEPT PREVIEWS / SAMPLE DATA
+            <span aria-hidden="true" /> CONCEPT PREVIEWS / SAMPLE DATA — NOT CLIENT PROJECTS
           </span>
         </Reveal>
         <motion.div layout className="project-grid" id="project-grid">
@@ -76,11 +77,11 @@ export function Work() {
                 <Link
                   href={`/work/${project.slug}`}
                   className="project-image"
-                  aria-label={`Explore ${project.title} concept`}
+                  aria-label={`View ${project.title} project details`}
                 >
-                  <span className="project-number">0{index + 1} / CONCEPT</span>
+                  <span className="project-number">0{index + 1} / CONCEPT DEMO</span>
                   <ProjectPreview type={project.slug} />
-                  <span className="project-open">
+                  <span className="project-open" aria-hidden="true">
                     <ArrowUpRight size={20} />
                   </span>
                 </Link>
@@ -91,13 +92,30 @@ export function Work() {
                       <Link href={`/work/${project.slug}`}>{project.title}</Link>
                     </h3>
                   </div>
+                  <span className="project-status">Interactive demo</span>
+                </div>
+                <p className="project-description">{project.description}</p>
+                <p className="project-problem">
+                  <strong>Business problem:</strong> {project.businessProblem}
+                </p>
+                <p className="project-tech">
+                  Demo built with React &amp; TypeScript · Sample data only
+                </p>
+                <div className="project-actions">
+                  <Link
+                    href={`/work/${project.slug}`}
+                    className="button button-outline project-view-button"
+                    aria-label={`View ${project.title} project`}
+                  >
+                    View Project
+                  </Link>
                   <button
                     type="button"
-                    className="demo-button"
+                    className="button button-primary project-demo-button"
                     onClick={() => setDemo(project.slug)}
-                    aria-label={`Try ${project.title} interactive demo`}
+                    aria-label={`Launch ${project.title} demo`}
                   >
-                    <Play size={13} fill="currentColor" /> Try demo
+                    <Play size={14} fill="currentColor" aria-hidden="true" /> Launch Demo
                   </button>
                 </div>
               </motion.article>
@@ -106,10 +124,10 @@ export function Work() {
         </motion.div>
         <Reveal className="work-foot">
           <p>
-            <span>01 — 03</span> Every great product starts with a better question.
+            <span>THREE DEMONSTRATIONS</span> Each one explores a real category of business problem.
           </p>
           <Link href="/#contact" className="text-link">
-            What could we build together? <ArrowRight size={17} />
+            Discuss a similar project <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </Reveal>
       </div>

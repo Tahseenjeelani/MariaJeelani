@@ -35,33 +35,31 @@ export function Hero() {
   }
 
   return (
-    <section className="hero" aria-labelledby="hero-heading">
+    <section className="hero" id="home" aria-labelledby="hero-heading">
       <div className="hero-grid" aria-hidden="true" />
       <div className="container hero-inner">
         <div className="hero-copy">
-          <motion.div
+          <motion.p
             className="eyebrow hero-eyebrow"
             initial={reduced ? false : { opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="status-dot" /> IDEAS WITHOUT LIMITS.{' '}
-            <span className="eyebrow-muted">DIGITAL BY DESIGN.</span>
-          </motion.div>
+            <span className="status-dot" aria-hidden="true" />
+            WEBSITES · PWAs · BUSINESS SOFTWARE · AUTOMATION
+          </motion.p>
           <motion.h1
             id="hero-heading"
             initial={reduced ? false : { opacity: 1, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            Beyond the
-            <br />
-            ordinary<span className="hero-period">.</span>
+            Digital Solutions.
             <br />
             <span className="hero-gradient">
-              Built for the
+              Real Business
               <br />
-              extraordinary.
+              Impact<span className="hero-period">.</span>
             </span>
           </motion.h1>
           <motion.p
@@ -70,8 +68,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            We transform ambitious ideas into beautiful digital experiences, progressive web
-            applications and powerful business solutions.
+            We build websites, progressive web applications and custom business software that
+            streamline operations, automate workflows and help businesses grow — from startups and
+            SMEs to established organisations.
           </motion.p>
           <motion.div
             className="hero-actions"
@@ -79,13 +78,22 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            <Link href="#work" className="button button-primary">
-              Explore our work <ArrowUpRight size={19} />
+            <Link href="#portfolio" className="button button-primary">
+              Explore Our Work <ArrowUpRight size={19} aria-hidden="true" />
             </Link>
-            <Link href="#contact" className="button button-text">
-              Start a project <ArrowRight size={18} />
+            <Link href="#contact" className="button button-outline hero-secondary">
+              Discuss Your Project <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </motion.div>
+          <motion.p
+            className="hero-audience"
+            initial={reduced ? false : { opacity: 1 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+          >
+            Tell us the problem you need to solve — we’ll recommend the simplest practical way to
+            build it.
+          </motion.p>
         </div>
 
         <motion.div
@@ -138,7 +146,7 @@ export function Hero() {
               />
             )}
           </div>
-          <div className="visual-caption">
+          <div className="visual-caption" aria-hidden="true">
             <span className="caption-line" />
             <span>
               IMAGINATION.
@@ -157,32 +165,34 @@ export function Hero() {
               aria-pressed={interactive}
               title="Toggle interactive 3D sculpture"
             >
-              <Sparkles size={15} strokeWidth={1.5} />
+              <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
               <span>{interactive ? 'BACK TO ART' : 'EXPLORE IN 3D'}</span>
-              <MoveUpRight size={13} />
+              <MoveUpRight size={13} aria-hidden="true" />
             </button>
           ) : (
             <span
               className="sculpture-toggle"
               title="Static artwork is shown for reduced-motion or mobile devices"
             >
-              <Sparkles size={15} strokeWidth={1.5} />
+              <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
               <span>STATIC PREVIEW</span>
             </span>
           )}
         </motion.div>
       </div>
       <div className="container hero-bottom">
-        <a href="#work" className="scroll-cue">
+        <a href="#services" className="scroll-cue">
           <span>
-            <ArrowDown size={15} />
+            <ArrowDown size={15} aria-hidden="true" />
           </span>
-          SCROLL TO EXPLORE
+          SCROLL TO OUR SERVICES
         </a>
         <p>
-          THOUGHTFULLY DESIGNED. <span>INTENTIONALLY BUILT.</span>
+          WEBSITES. <span>PWAs. CUSTOM SOFTWARE. AUTOMATION.</span>
         </p>
-        <span className="hero-index">01 — 06</span>
+        <span className="hero-index" aria-hidden="true">
+          01 — 06
+        </span>
       </div>
     </section>
   );

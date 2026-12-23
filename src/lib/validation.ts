@@ -1,11 +1,11 @@
 import { z } from 'zod';
 
 export const projectCategories = [
-  { value: 'website', label: 'Bespoke website' },
-  { value: 'pwa', label: 'Progressive web application' },
+  { value: 'website', label: 'Website development' },
+  { value: 'pwa', label: 'Progressive web application (PWA)' },
   { value: 'software', label: 'Custom business software' },
-  { value: 'workflow', label: 'Digital workflow solution' },
-  { value: 'other', label: 'Something else / not sure yet' },
+  { value: 'workflow', label: 'Business automation' },
+  { value: 'other', label: 'Not sure yet / something else' },
 ] as const;
 
 export const enquirySchema = z.object({

@@ -2,10 +2,18 @@ import { Sparkles } from 'lucide-react';
 import { Hero } from '@/components/Hero';
 import { Work } from '@/components/Work';
 import { Services } from '@/components/Services';
+import { Solutions } from '@/components/Solutions';
 import { Approach } from '@/components/Approach';
 import { About } from '@/components/About';
 import { Contact } from '@/components/Contact';
 import { site } from '@/lib/site';
+
+const capabilities = [
+  { label: 'WEBSITE DEVELOPMENT', href: '/#services' },
+  { label: 'PROGRESSIVE WEB APPS', href: '/#services' },
+  { label: 'CUSTOM BUSINESS SOFTWARE', href: '/#services' },
+  { label: 'BUSINESS AUTOMATION', href: '/#services' },
+];
 
 export default function Home() {
   const jsonLd = {
@@ -16,6 +24,12 @@ export default function Home() {
     url: site.url,
     logo: `${site.url}/brand/mj-monogram.svg`,
     description: site.description,
+    knowsAbout: [
+      'Website development',
+      'Progressive web applications',
+      'Custom business software',
+      'Business automation',
+    ],
   };
   return (
     <main id="main-content">
@@ -24,20 +38,19 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Hero />
-      <div className="capability-strip" aria-label="Our capabilities">
+      <div className="capability-strip">
         <div className="container">
-          <span>THOUGHTFUL DESIGN</span>
-          <Sparkles />
-          <span>POWERFUL ENGINEERING</span>
-          <Sparkles />
-          <span>REAL-WORLD SOLUTIONS</span>
-          <Sparkles />
-          <span>EXTRAORDINARY POSSIBILITIES</span>
-          <Sparkles />
+          {capabilities.map((capability) => (
+            <span className="capability-item" key={capability.label}>
+              <a href={capability.href}>{capability.label}</a>
+              <Sparkles aria-hidden="true" />
+            </span>
+          ))}
         </div>
       </div>
-      <Work />
       <Services />
+      <Work />
+      <Solutions />
       <Approach />
       <About />
       <Contact />

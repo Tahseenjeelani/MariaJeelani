@@ -100,18 +100,18 @@ export function Contact() {
       </Suspense>
       <div className="container contact-grid">
         <Reveal className="contact-copy">
-          <SectionLabel number="05">LET’S MAKE IT HAPPEN</SectionLabel>
+          <SectionLabel number="06">START A PROJECT</SectionLabel>
           <h2 id="contact-heading">
-            Big ideas start
+            Start your project.
             <br />
-            with a simple
-            <br />
-            <span className="hero-gradient">hello.</span>
-            <span className="contact-star">✳</span>
+            <span className="hero-gradient">Request a quote</span>
+            <span className="contact-star" aria-hidden="true">
+              ✳
+            </span>
           </h2>
           <p>
-            Have something in mind? A challenge to solve? An idea you can’t stop thinking about?
-            We’d love to hear it.
+            Tell us what you are building, who will use it and what problem it should solve. Use the
+            form to request a quotation or discuss an idea — no polished brief required.
           </p>
           <div className="contact-note">
             <span className="status-dot" />
@@ -122,11 +122,13 @@ export function Contact() {
             </span>
           </div>
           <div className="contact-detail">
-            <span>01 / START WITH YOUR IDEA</span>
+            <span>WHAT HAPPENS NEXT</span>
             <p>
-              No polished brief required.
+              1. Share a few details about your project.
               <br />
-              Just tell us what you’re thinking.
+              2. We review your requirements and reply with sensible next steps.
+              <br />
+              3. Together we agree scope, timeline and budget before any work begins.
             </p>
           </div>
         </Reveal>
@@ -162,19 +164,20 @@ export function Contact() {
                 </span>
               </div>
               <p className="form-intro">
-                A few details are all we need to get started. <span>* Required</span>
+                Fields marked <span>*</span> are required. We only use your details to reply to this
+                enquiry — see our <Link href="/privacy">privacy policy</Link>.
               </p>
               <div className="form-grid">
                 <div className="field">
                   <label htmlFor="enquiry-name">
-                    Your name <span>*</span>
+                    Full name <span>*</span>
                   </label>
                   <input
                     ref={nameRef}
                     id="enquiry-name"
                     name="name"
                     autoComplete="name"
-                    placeholder="What should we call you?"
+                    placeholder="e.g. Alex Morgan"
                     value={form.name}
                     onChange={(event) => update('name', event.target.value)}
                     maxLength={100}
@@ -227,7 +230,7 @@ export function Contact() {
                 </div>
                 <div className="field">
                   <label htmlFor="enquiry-category">
-                    Project category <span>*</span>
+                    Service required <span>*</span>
                   </label>
                   <div className="select-wrap">
                     <select
@@ -240,7 +243,7 @@ export function Contact() {
                       aria-describedby={errors.category ? 'error-category' : undefined}
                     >
                       <option value="" disabled>
-                        Select a category
+                        Select a service
                       </option>
                       {projectCategories.map((item) => (
                         <option key={item.value} value={item.value}>
@@ -258,20 +261,23 @@ export function Contact() {
                 </div>
                 <div className="field field-full">
                   <label htmlFor="enquiry-description">
-                    What are you thinking? <span>*</span>
+                    Project description <span>*</span>
                   </label>
                   <textarea
                     id="enquiry-description"
                     name="description"
-                    placeholder="Tell us a little about your idea, goals or the problem you’d like to solve…"
+                    placeholder="What would you like to build, who will use it, and what problem should it solve?"
                     rows={4}
                     value={form.description}
                     onChange={(event) => update('description', event.target.value)}
                     maxLength={4000}
                     required
                     aria-invalid={!!errors.description}
-                    aria-describedby={errors.description ? 'error-description' : undefined}
+                    aria-describedby={errors.description ? 'error-description' : 'hint-description'}
                   />
+                  <small id="hint-description" className="field-hint">
+                    A few sentences is plenty — at least 20 characters.
+                  </small>
                   {errors.description && (
                     <small id="error-description" className="field-error">
                       {errors.description}
@@ -355,7 +361,7 @@ export function Contact() {
                 </button>
               </div>
               <div className="form-footer">
-                <Check size={13} /> No pressure. Just possibilities.
+                <Check size={13} /> No obligation — just a conversation about your project.
               </div>
             </form>
           )}
