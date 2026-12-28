@@ -5,7 +5,7 @@ test('homepage renders featured projects and opens an interactive operations dem
   page,
 }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Maria Jeelani — Digital Solutions. Real Business Impact.');
+  await expect(page).toHaveTitle('JMT Core — Digital Solutions. Real Business Impact.');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Digital Solutions');
   await expect(page.getByRole('heading', { name: 'Business Operations PWA' })).toBeVisible();
   await page.getByRole('button', { name: 'Launch Business Operations PWA demo' }).click();
@@ -80,7 +80,7 @@ test('contact page enquiry validates and saves a real sample submission', async 
   await page.waitForTimeout(3200);
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByRole('heading', { name: 'Good things start here.' })).toBeVisible();
-  await expect(page.getByText(/MJ-[A-F0-9]{8}/)).toBeVisible();
+  await expect(page.getByText(/JMT-[A-F0-9]{8}/)).toBeVisible();
   await expect(page.getByText(/Email notifications are not connected/)).toBeVisible();
 });
 
@@ -104,13 +104,13 @@ test('start-a-project wizard validates, reviews and submits a real enquiry', asy
   await expect(
     page.getByRole('heading', { name: 'Thank you — your project brief is in.' }),
   ).toBeVisible();
-  await expect(page.getByText(/MJ-[A-F0-9]{8}/)).toBeVisible();
+  await expect(page.getByText(/JMT-[A-F0-9]{8}/)).toBeVisible();
   await expect(page.getByText(/Email notifications are not connected/)).toBeVisible();
 });
 
 test('guide is labelled as a local preview and provides useful replies', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Open MJ guide' }).click();
+  await page.getByRole('button', { name: 'Open JMT Core guide' }).click();
   await expect(page.getByText('LOCAL PREVIEW / AI NOT CONNECTED')).toBeVisible();
   await page.getByRole('button', { name: 'What do you offer?' }).click();
   await expect(
@@ -118,7 +118,7 @@ test('guide is labelled as a local preview and provides useful replies', async (
       /website development, progressive web applications, custom business software and business automation/,
     ),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Close MJ guide', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Close JMT Core guide', exact: true }).first().click();
 });
 
 test('project pages, legacy redirect, legal pages and metadata routes work', async ({
@@ -139,7 +139,7 @@ test('project pages, legacy redirect, legal pages and metadata routes work', asy
   await page.goto('/privacy');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Privacy policy');
   const robots = await request.get('/robots.txt');
-  expect(await robots.text()).toContain('Sitemap: https://mariajeelani.com/sitemap.xml');
+  expect(await robots.text()).toContain('Sitemap: http://127.0.0.1:3100/sitemap.xml');
   const sitemap = await request.get('/sitemap.xml');
   const sitemapText = await sitemap.text();
   expect(sitemapText).toContain('/portfolio/education-portal');
@@ -263,7 +263,7 @@ test('homepage explains the business in five seconds: services, featured work an
   await expect(page.getByText('Coming Soon').first()).toBeVisible();
 
   await page.goto('/about');
-  await expect(page.getByRole('heading', { name: 'About Maria Jeelani' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'About JMT Core' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Our vision' })).toBeVisible();
 });
 

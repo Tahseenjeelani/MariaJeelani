@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/projects';
+import { canonical, site, socialImages } from '@/lib/site';
 import { ProjectPreview } from '@/components/ProjectPreview';
 import { PortfolioGallery } from '@/components/PortfolioGallery';
 import { CaseStudyDemo } from '@/components/CaseStudyDemo';
@@ -11,15 +12,14 @@ import { Reveal, SectionLabel } from '@/components/ui/Reveal';
 
 export const metadata: Metadata = {
   title: 'Portfolio — Interactive Project Demonstrations',
-  description:
-    'Explore Maria Jeelani project demonstrations: a business operations PWA, a communication platform and an education portal, each solving a defined business problem with sample data.',
-  alternates: { canonical: '/portfolio' },
+  description: `Explore ${site.name} project demonstrations: a business operations PWA, a communication platform and an education portal, each solving a defined business problem with sample data.`,
+  alternates: canonical('/portfolio'),
   openGraph: {
-    title: 'Portfolio | Maria Jeelani',
+    title: `Portfolio | ${site.name}`,
     description:
       'Interactive demonstrations of websites, web applications and business platforms — clearly labelled concepts with sample data.',
-    url: '/portfolio',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Maria Jeelani portfolio' }],
+    ...(site.url ? { url: '/portfolio' } : {}),
+    images: socialImages(`${site.name} portfolio`),
   },
 };
 

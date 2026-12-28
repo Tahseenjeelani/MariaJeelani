@@ -1,20 +1,18 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/PageHero';
 import { StartProjectForm } from '@/components/StartProjectForm';
+import { canonical, site, socialImages } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Start a Project — Guided Project Brief',
-  description:
-    'Start your project with Maria Jeelani: choose a service, describe your requirements, add contact details, budget and timeline (optional), then review and submit your brief.',
-  alternates: { canonical: '/start-project' },
+  description: `Start your project with ${site.name}: choose a service, describe your requirements, add contact details, budget and timeline (optional), then review and submit your brief.`,
+  alternates: canonical('/start-project'),
   openGraph: {
-    title: 'Start a Project | Maria Jeelani',
+    title: `Start a Project | ${site.name}`,
     description:
       'A guided three-step project brief: project type, your details, then review before you submit.',
-    url: '/start-project',
-    images: [
-      { url: '/og-image.png', width: 1200, height: 630, alt: 'Start a project with Maria Jeelani' },
-    ],
+    ...(site.url ? { url: '/start-project' } : {}),
+    images: socialImages(`Start a project with ${site.name}`),
   },
 };
 

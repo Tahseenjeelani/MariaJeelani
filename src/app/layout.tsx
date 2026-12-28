@@ -6,51 +6,51 @@ import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Concierge } from '@/components/Concierge';
-import { site } from '@/lib/site';
+import { canonical, site, socialImages } from '@/lib/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: site.title, template: '%s | Maria Jeelani' },
+  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  applicationName: 'Maria Jeelani Digital',
+  applicationName: site.name,
   keywords: [
-    'Maria Jeelani',
-    'MJ Digital',
-    'digital solutions',
+    site.name,
+    site.shortName,
+    'business and technology solutions',
     'website development',
     'progressive web applications',
     'custom business software',
+    'business process automation',
   ],
-  alternates: { canonical: '/' },
+  alternates: canonical('/'),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: '/',
-    siteName: 'Maria Jeelani Digital',
+    ...(site.url ? { url: '/' } : {}),
+    siteName: site.name,
     title: site.title,
     description: site.description,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Maria Jeelani — Digital solutions. Real business impact.',
-      },
-    ],
+    images: socialImages(`${site.name} — Digital solutions. Real business impact.`),
   },
   twitter: {
     card: 'summary_large_image',
     title: site.title,
     description: site.description,
-    images: ['/og-image.png'],
+    images: site.url ? [site.ogImage] : undefined,
   },
-  icons: { icon: '/icon.svg', shortcut: '/icon.svg', apple: '/icon.svg' },
+  icons: { icon: '/icon.png', shortcut: '/icon.png', apple: '/apple-touch-icon.png' },
+  manifest: '/site.webmanifest',
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#08090d' };
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: site.themeColor,
+};
 
-const themeScript = `try{var t=localStorage.getItem('mj-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
+// Read the new key first; the old key is only a one-time preference migration.
+const themeScript = `try{var t=localStorage.getItem('jmt-theme')||localStorage.getItem('mj-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

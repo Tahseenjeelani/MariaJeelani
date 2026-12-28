@@ -12,7 +12,7 @@ if (process.platform === 'linux' && !env.PLAYWRIGHT_CHROMIUM_EXECUTABLE) {
   const chromium = require('@sparticuz/chromium');
   env.PLAYWRIGHT_CHROMIUM_EXECUTABLE = await chromium.executablePath();
   const packageRoot = path.resolve(path.dirname(require.resolve('@sparticuz/chromium')), '../..');
-  const libRoot = path.join(os.tmpdir(), 'mj-browser-libs');
+  const libRoot = path.join(os.tmpdir(), 'jmt-browser-libs');
   if (!fs.existsSync(path.join(libRoot, 'lib/libnspr4.so'))) {
     fs.mkdirSync(libRoot, { recursive: true });
     const archive = path.join(libRoot, 'al2023.tar');

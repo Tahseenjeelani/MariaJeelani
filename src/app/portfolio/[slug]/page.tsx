@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getProject, projects } from '@/lib/projects';
+import { canonical, site, socialImages } from '@/lib/site';
 import { ProjectPreview } from '@/components/ProjectPreview';
 import { SectionLabel } from '@/components/ui/Reveal';
 import { CaseStudyDemo } from '@/components/CaseStudyDemo';
@@ -22,7 +23,13 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Project overview`,
     description: project.description,
-    alternates: { canonical: `/portfolio/${slug}` },
+    alternates: canonical(`/portfolio/${slug}`),
+    openGraph: {
+      title: `${project.title} | ${site.name}`,
+      description: project.description,
+      ...(site.url ? { url: `/portfolio/${slug}` } : {}),
+      images: socialImages(`${site.name} — ${project.title} concept preview`),
+    },
   };
 }
 

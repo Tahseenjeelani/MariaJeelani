@@ -1,0 +1,21 @@
+{
+  "name": "JMT Core",
+  "short_name": "JMT",
+  "description": "Multidisciplinary business and technology solutions from JMT Core.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { canonical, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy policy',
-  description: 'How Maria Jeelani Digital handles project enquiry information.',
-  alternates: { canonical: '/privacy' },
+  description: `How ${site.name} handles project enquiry information.`,
+  alternates: canonical('/privacy'),
 };
 
 export default function Privacy() {
@@ -42,10 +43,10 @@ export default function Privacy() {
             confirmation email unless an external notification service has been configured by the
             operator. No public endpoint exposes submitted enquiries.
           </p>
-          <h2>Interactive previews and the MJ guide</h2>
+          <h2>Interactive previews and the JMT Core guide</h2>
           <p>
             Portfolio demonstrations use fictional sample data and local browser state. File
-            selections in the education preview are not uploaded. The MJ guide is a local scripted
+            selections in the education preview are not uploaded. The JMT Core guide is a local scripted
             preview unless an AI integration is explicitly configured; messages may then be sent to
             that configured service. Do not share sensitive information in the guide.
           </p>

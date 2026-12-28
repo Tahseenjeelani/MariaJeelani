@@ -3,23 +3,21 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { availableSolutions, futureSolutions } from '@/lib/solutions';
 import { services } from '@/lib/services';
+import { canonical, site, socialImages } from '@/lib/site';
 import { PageHero } from '@/components/PageHero';
 import { CtaSection } from '@/components/CtaSection';
 import { Reveal, SectionLabel } from '@/components/ui/Reveal';
 
 export const metadata: Metadata = {
-  title: 'Business Solutions — Digital Operations, Automation & Future Logistics',
-  description:
-    'Business technology solutions from Maria Jeelani: digital business systems, operations, inventory, customer management and automation available now — plus clearly labelled coming-soon logistics and supply chain solutions.',
-  alternates: { canonical: '/business-solutions' },
+  title: 'Business Solutions — Digital Operations, Automation & Future Expansion',
+  description: `Business technology solutions from ${site.name}: digital business systems, operations, inventory, customer management and automation available now — plus clearly labelled coming-soon logistics, supply chain, administration and operational management solutions.`,
+  alternates: canonical('/business-solutions'),
   openGraph: {
-    title: 'Business Solutions | Maria Jeelani',
+    title: `Business Solutions | ${site.name}`,
     description:
-      'Available-now digital business solutions and clearly labelled future logistics and supply chain capabilities.',
-    url: '/business-solutions',
-    images: [
-      { url: '/og-image.png', width: 1200, height: 630, alt: 'Maria Jeelani business solutions' },
-    ],
+      'Available-now digital business solutions and clearly labelled future logistics, supply chain and operational capabilities.',
+    ...(site.url ? { url: '/business-solutions' } : {}),
+    images: socialImages(`${site.name} business solutions`),
   },
 };
 

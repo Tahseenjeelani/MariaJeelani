@@ -123,4 +123,15 @@ export const futureSolutions: Solution[] = [
     href: '/contact?category=other',
     cta: 'Register your interest',
   },
+  {
+    icon: Settings2,
+    title: 'Operational Management Systems',
+    description:
+      'Planned systems to coordinate operational records, responsibilities, reporting and day-to-day management workflows.',
+    detail:
+      'This is a long-term direction, not a current service. Requirements discussions are welcome, but no operational delivery is claimed yet.',
+    status: 'Coming Soon',
+    href: '/contact?category=other',
+    cta: 'Register your interest',
+  },
 ];

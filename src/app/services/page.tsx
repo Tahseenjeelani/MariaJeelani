@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { services } from '@/lib/services';
 import { getProject } from '@/lib/projects';
+import { canonical, site, socialImages } from '@/lib/site';
 import { ProjectPreview } from '@/components/ProjectPreview';
 import { PageHero } from '@/components/PageHero';
 import { CtaSection } from '@/components/CtaSection';
@@ -10,15 +11,14 @@ import { Reveal } from '@/components/ui/Reveal';
 
 export const metadata: Metadata = {
   title: 'Services — Website Development, PWAs, Custom Software & Automation',
-  description:
-    'Explore Maria Jeelani services: website development, progressive web applications, custom business software and business process automation, each scoped around a real business problem.',
-  alternates: { canonical: '/services' },
+  description: `Explore ${site.name} services: website development, progressive web applications, custom business software and business process automation, each scoped around a real business problem.`,
+  alternates: canonical('/services'),
   openGraph: {
-    title: 'Services | Maria Jeelani',
+    title: `Services | ${site.name}`,
     description:
       'Website development, progressive web applications, custom business software and business automation.',
-    url: '/services',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Maria Jeelani services' }],
+    ...(site.url ? { url: '/services' } : {}),
+    images: socialImages(`${site.name} services`),
   },
 };
 
