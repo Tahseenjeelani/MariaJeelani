@@ -1,6 +1,14 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 const ThemeContext = createContext<{ theme: 'dark' | 'light'; toggle: () => void }>({
   theme: 'dark',
@@ -15,18 +23,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (stored === 'light' || stored === 'dark') setTheme(stored);
   }, []);
 
-  function toggle() {
+  const toggle = useCallback(() => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem('mj-theme', next);
+      localStorage.setItem('jmt-theme', next);
     } catch {
-      /* Theme still works when storage is unavailable. */
+      /* The theme still works when storage is unavailable. */
     }
-  }
+  }, [theme]);
 
-  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
+  const value = useMemo(() => ({ theme, toggle }), [theme, toggle]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {

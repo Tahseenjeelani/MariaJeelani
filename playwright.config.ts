@@ -39,6 +39,9 @@ export default defineConfig({
     url: 'http://127.0.0.1:3100',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
-    env: { ENQUIRY_STORAGE_PATH: path.join(os.tmpdir(), 'mj-enquiry-tests.jsonl') },
+    env: {
+      ENQUIRY_STORAGE_PATH: path.join(os.tmpdir(), 'jmt-enquiry-tests.jsonl'),
+      NEXT_PUBLIC_SITE_URL: 'http://127.0.0.1:3100',
+    },
   },
 });

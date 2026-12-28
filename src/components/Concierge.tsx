@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronRight, LoaderCircle, Send, Sparkles, X } from 'lucide-react';
 import { getLocalReply } from '@/lib/concierge';
 
@@ -16,12 +16,13 @@ export function Concierge() {
     {
       role: 'assistant',
       content:
-        'Hello, I’m the MJ guide. I can help you explore our services and prepare a project enquiry. This is a local preview, not a live AI assistant.',
+        'Hello, I’m the JMT Core guide. I can help you explore our services and prepare a project enquiry. This is a local preview, not a live AI assistant.',
     },
   ]);
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState(false);
   const [configured, setConfigured] = useState(false);
+  const reduced = useReducedMotion();
   const panel = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
@@ -78,11 +79,11 @@ export function Concierge() {
         {open && (
           <motion.aside
             className="concierge-panel"
-            aria-label="MJ guide"
-            initial={{ opacity: 0, y: 15, scale: 0.97 }}
+            aria-label="JMT Core guide"
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 15, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 15, scale: 0.97 }}
-            transition={{ duration: 0.2 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: 15, scale: 0.97 }}
+            transition={{ duration: reduced ? 0.01 : 0.2 }}
           >
             <header>
               <span className="concierge-avatar">
@@ -90,7 +91,7 @@ export function Concierge() {
               </span>
               <div>
                 <strong>
-                  MJ guide<span>.</span>
+                  JMT Core guide<span>.</span>
                 </strong>
                 <small>
                   <i />{' '}
@@ -100,7 +101,7 @@ export function Concierge() {
               <button
                 type="button"
                 className="icon-button"
-                aria-label="Close MJ guide"
+                aria-label="Close JMT Core guide"
                 onClick={() => setOpen(false)}
               >
                 <X size={19} />
@@ -136,14 +137,14 @@ export function Concierge() {
                 ref={input}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
-                placeholder="Ask about MJ Digital…"
-                aria-label="Message MJ guide"
+                placeholder="Ask about JMT Core…"
+                aria-label="Message JMT Core guide"
                 maxLength={1000}
               />
               <button
                 type="submit"
                 disabled={pending || !draft.trim()}
-                aria-label="Send message to MJ guide"
+                aria-label="Send message to JMT Core guide"
               >
                 <Send size={18} />
               </button>
@@ -154,7 +155,7 @@ export function Concierge() {
       <button
         type="button"
         className={`concierge-launcher ${open ? 'is-open' : ''}`}
-        aria-label={open ? 'Close MJ guide' : 'Open MJ guide'}
+        aria-label={open ? 'Close JMT Core guide' : 'Open JMT Core guide'}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >

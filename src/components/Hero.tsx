@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight, Sparkles } from 'lucide-react';
 import { Sculpture } from '@/components/Sculpture';
+import { site } from '@/lib/site';
 
 export function Hero() {
   const reduced = useReducedMotion();
@@ -46,7 +47,7 @@ export function Hero() {
             transition={{ duration: 0.6 }}
           >
             <span className="status-dot" aria-hidden="true" />
-            WEBSITES · PWAs · BUSINESS SOFTWARE · AUTOMATION
+            JMT CORE · BUSINESS &amp; TECHNOLOGY SOLUTIONS
           </motion.p>
           <motion.h1
             id="hero-heading"
@@ -68,9 +69,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            We build websites, progressive web applications and custom business software that
-            streamline operations, automate workflows and help businesses grow — from startups and
-            SMEs to established organisations.
+            JMT Core is a multidisciplinary business and technology solutions company. We build
+            websites, progressive web applications and custom business software that streamline
+            operations, automate workflows and help businesses grow.
           </motion.p>
           <motion.div
             className="hero-actions"
@@ -121,22 +122,36 @@ export function Hero() {
             +
           </div>
           <div className="visual-coordinate" aria-hidden="true">
-            <span>MJ / 001</span>
+            <span>JMT / 001</span>
             <span>FORM MEETS FUNCTION.</span>
           </div>
           <div className="sculpture-stage">
-            <Image
-              className={`sculpture-image ${ready ? 'sculpture-hidden' : ''}`}
-              src="/images/hero-sculpture.webp"
-              alt="An original intertwined chrome sculpture with violet and icy blue reflections"
-              width={1024}
-              height={1024}
-              priority
-              sizes="(max-width: 767px) 92vw, 52vw"
-            />
+            {!interactive && (
+              <span className="brand-hero-lockup">
+                <Image
+                  className="brand-hero-logo"
+                  src={site.logo}
+                  alt={site.logoAlt}
+                  width={999}
+                  height={423}
+                  priority
+                  sizes="(max-width: 767px) 92vw, 52vw"
+                />
+              </span>
+            )}
+            {interactive && !ready && (
+              <Image
+                className="sculpture-image"
+                src="/images/hero-sculpture.webp"
+                alt=""
+                width={1024}
+                height={1024}
+                sizes="(max-width: 767px) 92vw, 52vw"
+              />
+            )}
             {canRender && interactive && (
               <Sculpture
-                active={interactive}
+                active={interactive && ready}
                 onReady={() => setReady(true)}
                 onUnavailable={() => {
                   setReady(false);
@@ -149,9 +164,9 @@ export function Hero() {
           <div className="visual-caption" aria-hidden="true">
             <span className="caption-line" />
             <span>
-              IMAGINATION.
+              INNOVATE.
               <br />
-              <strong>ENGINEERED.</strong>
+              <strong>SOLVE. GROW.</strong>
             </span>
           </div>
           {canRender ? (
@@ -159,23 +174,25 @@ export function Hero() {
               type="button"
               className="sculpture-toggle"
               onClick={() => {
+                setReady(false);
                 setInteractive(!interactive);
-                if (interactive) setReady(false);
               }}
               aria-pressed={interactive}
-              title="Toggle interactive 3D sculpture"
+              title={interactive ? 'Return to the JMT Core brand' : 'Explore the optional 3D artwork'}
             >
               <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>{interactive ? 'BACK TO ART' : 'EXPLORE IN 3D'}</span>
+              <span>
+                {interactive ? (ready ? 'BACK TO BRAND' : 'LOADING 3D…') : 'EXPLORE IN 3D'}
+              </span>
               <MoveUpRight size={13} aria-hidden="true" />
             </button>
           ) : (
             <span
               className="sculpture-toggle"
-              title="Static artwork is shown for reduced-motion or mobile devices"
+              title="The static JMT Core lockup is shown for reduced-motion or mobile devices"
             >
               <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>STATIC PREVIEW</span>
+              <span>STATIC BRAND PREVIEW</span>
             </span>
           )}
         </motion.div>

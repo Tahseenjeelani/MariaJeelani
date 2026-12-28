@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   if (website) return jsonError('Unable to process this request.', 400);
   if (startedAt && Date.now() - startedAt < 3000)
     return jsonError('Please take a moment to review your enquiry, then try again.', 400);
-  const reference = `MJ-${randomUUID().slice(0, 8).toUpperCase()}`;
+  const reference = `JMT-${randomUUID().slice(0, 8).toUpperCase()}`;
   const record = { reference, receivedAt: new Date().toISOString(), ...enquiry };
   let delivery: 'local' | 'webhook' = 'local';
   if (process.env.ENQUIRY_WEBHOOK_URL) {

@@ -22,7 +22,7 @@ export function getLocalReply(message: string): string {
     return 'The portfolio section contains three interactive demonstrations built with fictional sample data: a business operations PWA, a communication platform and an education portal. Use “Launch Demo” on any project card to try it in your browser.';
   }
   if (/website|web|design|service|offer|do you|build/.test(text)) {
-    return 'Maria Jeelani offers website development, progressive web applications, custom business software and business automation. Logistics & supply chain solutions and business & administrative services are planned for the future and clearly marked Coming Soon.';
+    return 'JMT Core offers website development, progressive web applications, custom business software and business automation. Logistics technology, supply chain solutions and business administration solutions are planned future services, clearly marked Coming Soon.';
   }
   if (/ai|artificial|real|human|bot/.test(text)) {
     return 'This is a local, scripted guide, not a live AI service. It can explain the site and suggest a starting point. A real AI backend can be connected later; for project enquiries, please use the form.';

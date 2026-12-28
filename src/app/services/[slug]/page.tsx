@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getService, services } from '@/lib/services';
 import { getProject } from '@/lib/projects';
+import { canonical, site, socialImages } from '@/lib/site';
 import { ProjectPreview } from '@/components/ProjectPreview';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -25,14 +26,12 @@ export async function generateMetadata({
   return {
     title: service.title,
     description: service.summary,
-    alternates: { canonical: `/services/${service.slug}` },
+    alternates: canonical(`/services/${service.slug}`),
     openGraph: {
-      title: `${service.title} | Maria Jeelani`,
+      title: `${service.title} | ${site.name}`,
       description: service.summary,
-      url: `/services/${service.slug}`,
-      images: [
-        { url: '/og-image.png', width: 1200, height: 630, alt: `Maria Jeelani — ${service.title}` },
-      ],
+      ...(site.url ? { url: `/services/${service.slug}` } : {}),
+      images: socialImages(`${site.name} — ${service.title}`),
     },
   };
 }

@@ -3,18 +3,18 @@ import { About } from '@/components/About';
 import { Approach } from '@/components/Approach';
 import { PageHero } from '@/components/PageHero';
 import { CtaSection } from '@/components/CtaSection';
+import { canonical, site, socialImages } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'About Us — A Digital Solutions Company for Growing Businesses',
-  description:
-    'Maria Jeelani is an emerging digital solutions company helping startups, SMEs and established businesses with websites, PWAs, custom software and automation. Learn our vision, mission, values and approach.',
-  alternates: { canonical: '/about' },
+  title: 'About Us — A Multidisciplinary Business Solutions Company',
+  description: `${site.name} is a multidisciplinary business and technology solutions company helping startups, SMEs and established businesses with websites, PWAs, custom software and automation. Learn our vision, mission, values and approach.`,
+  alternates: canonical('/about'),
   openGraph: {
-    title: 'About Us | Maria Jeelani',
+    title: `About Us | ${site.name}`,
     description:
-      'An emerging digital solutions company: business-first thinking, thoughtful design and reliable engineering.',
-    url: '/about',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'About Maria Jeelani' }],
+      'A multidisciplinary business solutions company: business-first thinking, thoughtful design and reliable engineering.',
+    ...(site.url ? { url: '/about' } : {}),
+    images: socialImages(`About ${site.name}`),
   },
 };
 
@@ -23,8 +23,8 @@ export default function AboutPage() {
     <main id="main-content">
       <PageHero
         eyebrow="ABOUT US"
-        title={<>About Maria Jeelani</>}
-        intro="A digital solutions company for growing businesses — combining business analysis, thoughtful design and reliable engineering under one roof."
+        title={<>About {site.name}</>}
+        intro="A multidisciplinary business and technology solutions company — combining business analysis, thoughtful design and reliable engineering under one roof."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About Us' }]}
       />
       <About />

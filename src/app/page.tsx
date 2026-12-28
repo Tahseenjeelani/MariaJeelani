@@ -21,10 +21,9 @@ export default function Home() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Maria Jeelani',
-    alternateName: 'MJ Digital',
-    url: site.url,
-    logo: `${site.url}/brand/mj-monogram.svg`,
+    name: site.name,
+    alternateName: site.shortName,
+    ...(site.url ? { url: site.url, logo: `${site.url}${site.logoPng}` } : {}),
     description: site.description,
     knowsAbout: [
       'Website development',

@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 
 const rateStore = globalThis as typeof globalThis & {
-  mjRateLimits?: Map<string, { count: number; reset: number }>;
+  jmtRateLimits?: Map<string, { count: number; reset: number }>;
 };
-const limits = (rateStore.mjRateLimits ??= new Map());
+const limits = (rateStore.jmtRateLimits ??= new Map());
 
 export function rateLimit(request: Request, scope: string, max: number, windowMs: number) {
   const now = Date.now();

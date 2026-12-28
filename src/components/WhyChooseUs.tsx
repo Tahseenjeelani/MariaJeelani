@@ -34,7 +34,7 @@ export function WhyChooseUs() {
     <section id="why-us" className="section why-section" aria-labelledby="why-heading">
       <div className="container why-grid">
         <Reveal className="why-intro">
-          <SectionLabel number="03">WHY MARIA JEELANI</SectionLabel>
+          <SectionLabel number="03">WHY JMT CORE</SectionLabel>
           <h2 id="why-heading">
             Built around
             <br />

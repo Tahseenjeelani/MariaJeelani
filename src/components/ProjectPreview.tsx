@@ -64,7 +64,7 @@ export function ProjectPreview({ type }: { type: ProjectSlug }) {
               <div>
                 <Search />
                 <Bell />
-                <span className="mock-avatar">MJ</span>
+                <span className="mock-avatar">JMT</span>
               </div>
             </div>
             <p className="mock-subtitle">A little clarity for your everyday.</p>
@@ -254,7 +254,7 @@ export function ProjectPreview({ type }: { type: ProjectSlug }) {
             </b>
             <div>
               <Bell />
-              <span className="mock-avatar blue">MJ</span>
+              <span className="mock-avatar blue">JMT</span>
             </div>
           </div>
           <p className="mock-subtitle">Make a little progress, every day.</p>

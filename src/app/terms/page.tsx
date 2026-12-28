@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { canonical, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Terms and conditions',
-  description: 'Terms for using the Maria Jeelani Digital website and its concept previews.',
-  alternates: { canonical: '/terms' },
+  description: `Terms for using the ${site.name} website and its concept previews.`,
+  alternates: canonical('/terms'),
 };
 
 export default function Terms() {
@@ -25,9 +26,9 @@ export default function Terms() {
         <div className="legal-content">
           <h2>About this website</h2>
           <p>
-            Maria Jeelani Digital presents digital services and clearly labelled concept previews.
-            The website is informational and does not constitute a binding offer, a service
-            agreement or a guarantee of project outcomes.
+            JMT Core presents digital services and clearly labelled concept previews. The website
+            is informational and does not constitute a binding offer, a service agreement or a
+            guarantee of project outcomes.
           </p>
           <h2>Portfolio concepts</h2>
           <p>
@@ -42,18 +43,18 @@ export default function Terms() {
             delivery conditions should be agreed separately in writing before project work begins.
             Optional budget ranges are indicative only and are not published pricing.
           </p>
-          <h2>Future divisions</h2>
+          <h2>Future services</h2>
           <p>
-            MJ Logistics is presented as a future division marked Coming Soon. It is not
-            operational, and this website does not accept logistics orders or advertise active
-            logistics services.
+            Logistics Technology, Supply Chain Solutions, Business Administration Solutions and
+            Operational Management Systems are presented as future services marked Coming Soon.
+            They are not operational, and this website does not accept orders for those capabilities.
           </p>
           <h2>Intellectual property</h2>
           <p>
-            The MJ identity, site design and original demonstration interfaces are presented as part
-            of Maria Jeelani Digital. Third-party open-source software remains subject to its
-            respective licenses. Do not misrepresent the site or its concept demonstrations as
-            verified client work.
+            The JMT Core identity, site design and original demonstration interfaces are presented
+            as part of JMT Core. Third-party open-source software remains subject to its respective
+            licenses. Do not misrepresent the site or its concept demonstrations as verified client
+            work.
           </p>
           <h2>Availability and responsible use</h2>
           <p>

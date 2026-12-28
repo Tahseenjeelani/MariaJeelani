@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { Logo, Monogram } from '@/components/ui/Logo';
+import { BrandMark, Logo } from '@/components/ui/Logo';
 import { services } from '@/lib/services';
+import { site } from '@/lib/site';
 
 export function Footer() {
   return (
@@ -43,7 +44,7 @@ export function Footer() {
             </div>
           </nav>
           <div className="footer-statement" aria-hidden="true">
-            <Monogram />
+            <BrandMark />
             <span>
               Digital solutions.
               <br />
@@ -52,7 +53,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getUTCFullYear()} Maria Jeelani. All rights reserved.</p>
+          <p>© {new Date().getUTCFullYear()} {site.name}. All rights reserved.</p>
           <div>
             <Link href="/privacy">Privacy policy</Link>
             <Link href="/terms">Terms &amp; conditions</Link>

@@ -1,12 +1,22 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Play } from 'lucide-react';
 import type { Project } from '@/lib/projects';
 import { ProjectPreview } from '@/components/ProjectPreview';
-import { DemoModal } from '@/components/DemoModal';
+
+// Keep the large demo experience out of the initial portfolio chunk. The cards and
+// project previews stay in the initial render; only the on-demand modal is client-loaded.
+const DemoModal = dynamic(
+  () => import('@/components/DemoModal').then((module) => module.DemoModal),
+  {
+    ssr: false,
+    loading: () => <div className="demo-modal-loading">Loading demo…</div>,
+  },
+);
 
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   const [demoOpen, setDemoOpen] = useState(false);
