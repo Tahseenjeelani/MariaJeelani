@@ -35,7 +35,7 @@ npm start
 uses the bundled Chromium binary from `@sparticuz/chromium`; its runtime libraries are extracted to
 the OS temporary directory. On macOS/Windows, run `npx playwright install chromium` once if a
 browser is not already installed. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an existing browser
-binary. The E2E suite covers navigation, theme persistence, portfolio filters, demos, enquiry
+binary. The E2E suite covers navigation, permanent dark mode, portfolio filters, demos, enquiry
 submission, the local guide, legal/SEO routes, mobile overflow and accessibility.
 
 ## Project structure
@@ -47,7 +47,7 @@ src/
   lib/                    Typed content, branding configuration and integration boundaries
 public/
   brand/                  Optimized JMT Core transparent lockup and standalone mark
-  images/                 Original artwork used by the optional 3D experience
+  images/                 Original artwork and visual assets
   icon.png                Favicon
   apple-touch-icon.png    Application icon
   og-image.png            Social sharing image
@@ -137,9 +137,8 @@ not claim real-time messaging; the education demo does not claim calling functio
 
 The reported `options.factory` / `undefined.call` stack is a Webpack client-chunk loading failure,
 not a `ProjectCard` rendering error by itself. This repository keeps the client boundary explicit,
-avoids circular project imports, pins Next.js/React versions, and lazy-loads Three.js only after the
-3D control is selected. The production build and bundled Chromium checks exercise the homepage and
-project demos.
+avoids circular project imports and pins Next.js/React versions. The production build and bundled
+Chromium checks exercise the homepage and project demos.
 
 If the error occurs only in a local Chrome installation, use this precise diagnostic procedure:
 
@@ -187,10 +186,10 @@ the storage directory publicly.
 
 - Semantic landmarks and headings, skip link, keyboard navigation, labelled forms and native modal
   focus handling.
-- Dark theme is the default; the light preference is persisted in local storage under `jmt-theme`.
-- Reduced-motion preferences disable entrance/continuous animations and the live sculpture.
-- Local variable fonts, optimized WebP/PNG brand assets, Next.js Image optimization, lazy-loaded
-  Three.js, and scroll-triggered motion without hiding content from non-JavaScript users.
+- Dark mode is permanently enabled; no light-theme preference is stored or used.
+- Reduced-motion preferences disable entrance and continuous animations.
+- Local variable fonts, optimized WebP/PNG brand assets, Next.js Image optimization, and
+  scroll-triggered motion without hiding content from non-JavaScript users.
 - Unique page metadata, Open Graph/Twitter image, Organization JSON-LD, sitemap and robots routes.
   Absolute canonical/sitemap URLs require a verified `NEXT_PUBLIC_SITE_URL`.
 - Security headers, server-side validation, same-origin checks, request size limits and no

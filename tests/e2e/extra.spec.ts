@@ -1,16 +1,49 @@
 import { test, expect } from '@playwright/test';
 
-test('hero shows the JMT Core lockup and preserves the optional 3D artwork', async ({ page }) => {
+test('hero shows the JMT Core lockup without a 3D mode control', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.brand-hero-logo')).toBeVisible();
   await expect(page.locator('.brand-hero-logo')).toHaveAttribute('alt', /JMT Core/);
-  await page.getByRole('button', { name: 'EXPLORE IN 3D' }).click();
-  await expect(page.getByRole('button', { name: 'BACK TO BRAND' })).toBeVisible();
-  await expect(page.locator('.sculpture-canvas canvas')).toBeVisible();
-  await expect(page.locator('.brand-hero-logo')).toHaveCount(0);
-  await page.getByRole('button', { name: 'BACK TO BRAND' }).click();
-  await expect(page.locator('.sculpture-canvas')).toHaveCount(0);
-  await expect(page.locator('.brand-hero-logo')).toBeVisible();
+  await expect(page.getByRole('button', { name: /3D/i })).toHaveCount(0);
+  await expect(page.locator('.sculpture-toggle')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Explore Services' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View Portfolio' }).first()).toBeVisible();
+});
+
+test('business solution tiles have equal dimensions at each responsive breakpoint', async ({
+  page,
+}) => {
+  const viewports = [
+    { width: 1440, height: 1000, columns: 3 },
+    { width: 900, height: 1000, columns: 2 },
+    { width: 390, height: 844, columns: 1 },
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('/');
+    const grid = page.locator('.solution-grid');
+    await expect(grid.locator('.solution-card')).toHaveCount(6);
+    await grid.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+
+    const layout = await grid.evaluate((element) => {
+      const cards = Array.from(element.querySelectorAll<HTMLElement>('.solution-card'));
+      return {
+        columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
+        cards: cards.map((card) => {
+          const rect = card.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        }),
+      };
+    });
+
+    expect(layout.columns).toBe(viewport.columns);
+    for (const card of layout.cards) {
+      expect(Math.abs(card.width - layout.cards[0].width)).toBeLessThan(1);
+      expect(Math.abs(card.height - layout.cards[0].height)).toBeLessThan(1);
+    }
+  }
 });
 
 test('homepage client chunks and project cards load without runtime errors', async ({ page }) => {
