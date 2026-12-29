@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
-import { useTheme } from '@/components/ui/ThemeProvider';
 import { services } from '@/lib/services';
 
 const topLinks = [
@@ -28,7 +27,6 @@ export function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { theme, toggle } = useTheme();
   const reduced = useReducedMotion();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
@@ -150,19 +148,6 @@ export function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <button
-            type="button"
-            className="icon-button theme-toggle"
-            onClick={toggle}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-          >
-            {theme === 'dark' ? (
-              <Sun size={18} strokeWidth={1.6} aria-hidden="true" />
-            ) : (
-              <Moon size={18} strokeWidth={1.6} aria-hidden="true" />
-            )}
-          </button>
           <Link className="button button-small button-primary header-cta" href="/start-project">
             Start a Project <ArrowUpRight size={17} aria-hidden="true" />
           </Link>

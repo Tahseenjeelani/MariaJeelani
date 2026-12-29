@@ -22,24 +22,6 @@
   --font-body: 'Inter Variable', sans-serif;
   --font-display: 'Manrope Variable', sans-serif;
 }
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #f8f8fc;
-  --surface: #fff;
-  --surface-2: #f0eff6;
-  --surface-3: #e8e6f0;
-  --text: #181824;
-  --muted: #55536a;
-  --subtle: #605d73;
-  --border: #e1dfeb;
-  --accent: #1769aa;
-  --accent-rgb: 23, 105, 170;
-  --cyan: #087e9b;
-  --mint: #147050;
-  --blue: #386fd2;
-  --header: rgba(248, 248, 252, 0.9);
-  --shadow: 0 20px 80px rgba(50, 35, 90, 0.1);
-}
 * {
   box-sizing: border-box;
 }
@@ -363,9 +345,6 @@ img {
   align-items: center;
   gap: 15px;
 }
-.theme-toggle {
-  color: var(--muted);
-}
 .header-cta {
   gap: 18px;
 }
@@ -570,32 +549,6 @@ img {
   width: 22px;
   height: 1px;
   background: var(--accent);
-}
-.sculpture-toggle {
-  position: absolute;
-  right: 4%;
-  bottom: 11%;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid rgba(168, 139, 250, 0.3);
-  border-radius: 30px;
-  background: rgba(15, 13, 24, 0.75);
-  color: #d2c2ff;
-  font-size: 8px;
-  letter-spacing: 1px;
-  padding: 8px 11px;
-  transition:
-    background 0.2s,
-    border-color 0.2s;
-}
-.sculpture-toggle:hover {
-  border-color: #a88bfa;
-  background: #211a36;
-}
-.sculpture-toggle:disabled {
-  opacity: 0.5;
 }
 .hero-bottom {
   display: flex;
@@ -3401,45 +3354,6 @@ img {
   margin-top: 25px;
 }
 
-/* Light theme adaptations */
-:root[data-theme='light'] .hero-eyebrow {
-  color: var(--text);
-}
-:root[data-theme='light'] .hero-gradient {
-  background-image: linear-gradient(105deg, #7651db, #647ce3 65%, #087e9b);
-}
-:root[data-theme='light'] .sculpture-image {
-  mix-blend-mode: multiply;
-  filter: contrast(1.08);
-}
-:root[data-theme='light'] .visual-glow {
-  opacity: 0.6;
-}
-:root[data-theme='light'] .hero-grid {
-  opacity: 0.45;
-}
-:root[data-theme='light'] .button-outline {
-  border-color: var(--border);
-}
-:root[data-theme='light'] .sculpture-toggle {
-  background: rgba(255, 255, 255, 0.8);
-  color: #7651db;
-}
-:root[data-theme='light'] .project-image {
-  border-color: rgba(118, 81, 219, 0.2);
-}
-:root[data-theme='light'] .service-card {
-  background: var(--surface);
-}
-:root[data-theme='light'] .principle {
-  background: var(--surface);
-}
-:root[data-theme='light'] .field input,
-:root[data-theme='light'] .field select,
-:root[data-theme='light'] .field textarea {
-  background: var(--surface);
-}
-
 /* Responsive */
 @media (min-width: 1500px) {
   .hero {
@@ -3902,14 +3816,6 @@ img {
     width: 33px;
     height: 33px;
   }
-  .theme-toggle {
-    width: 31px;
-    height: 31px;
-  }
-  .theme-toggle svg {
-    width: 16px;
-    height: 16px;
-  }
   .mobile-nav {
     display: flex;
     position: absolute;
@@ -4007,12 +3913,6 @@ img {
     left: 9%;
     bottom: 13%;
     font-size: 6px;
-  }
-  .sculpture-toggle {
-    right: 9%;
-    bottom: 12%;
-    font-size: 7px;
-    padding: 6px 8px;
   }
   .cross-one {
     left: 12%;
@@ -5074,10 +4974,6 @@ section[id] {
   line-height: 1.7;
   color: var(--subtle);
 }
-.sculpture-toggle {
-  min-height: 44px;
-}
-
 /* Concrete capability strip (links to Services) */
 .capability-item {
   display: inline-flex;
@@ -5282,19 +5178,22 @@ section[id] {
 }
 .solution-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 20px;
 }
 .solution-grid > div {
   height: 100%;
-  grid-column: span 2;
-}
-.solution-grid > div:nth-child(4) {
-  grid-column: 2 / span 2;
+  min-width: 0;
+  grid-column: auto;
+  grid-row: auto;
 }
 .solution-card {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  min-width: 0;
   height: 100%;
   padding: 24px;
   border: 1px solid var(--border);
@@ -5428,10 +5327,6 @@ section[id] {
   .solution-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .solution-grid > div,
-  .solution-grid > div:nth-child(4) {
-    grid-column: auto;
-  }
   .future-service-grid {
     grid-template-columns: 1fr;
   }
@@ -5455,8 +5350,7 @@ section[id] {
   .header-cta {
     display: none;
   }
-  .mobile-menu-toggle,
-  .theme-toggle {
+  .mobile-menu-toggle {
     width: 44px;
     height: 44px;
   }
@@ -5498,10 +5392,6 @@ section[id] {
   .service-grid,
   .solution-grid {
     grid-template-columns: 1fr;
-  }
-  .solution-grid > div,
-  .solution-grid > div:nth-child(4) {
-    grid-column: auto;
   }
   .service-card > p {
     font-size: 14px;
@@ -5647,11 +5537,6 @@ section[id] {
    Contact, Start a Project) share page heroes, breadcrumbs, CTA panels,
    service/project layouts and the guided enquiry wizard.
    ========================================================================== */
-
-/* Six available-solution cards now form two even rows on the homepage. */
-.solution-grid > div:nth-child(4) {
-  grid-column: auto;
-}
 
 /* --- Desktop navigation dropdown --- */
 .desktop-nav .nav-link {
@@ -6945,28 +6830,4 @@ section[id] {
   place-items: center;
   background: rgba(8, 9, 13, 0.8);
   color: var(--text);
-}
-
-/* Light mode needs a dark backing for the unmodified silver logo artwork. */
-:root[data-theme='light'] .hero-gradient {
-  background-image: linear-gradient(105deg, #1769aa, #087e9b);
-}
-:root[data-theme='light'] .brand-logo {
-  padding: 4px;
-  border-radius: 6px;
-  background: #08090d;
-}
-:root[data-theme='light'] .brand-hero-lockup {
-  padding: 18px;
-  border: 1px solid rgba(23, 105, 170, 0.2);
-  border-radius: 14px;
-  background: rgba(8, 9, 13, 0.94);
-}
-:root[data-theme='light'] .brand-mark {
-  padding: 3px;
-  border-radius: 50%;
-  background: #08090d;
-}
-:root[data-theme='light'] .sculpture-toggle {
-  color: #1769aa;
 }

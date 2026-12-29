@@ -1,26 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, MoveUpRight, Sparkles } from 'lucide-react';
-import { Sculpture } from '@/components/Sculpture';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { site } from '@/lib/site';
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const [interactive, setInteractive] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [canRender, setCanRender] = useState(false);
   const visualRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setCanRender(
-      window.matchMedia('(min-width: 768px)').matches &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    );
-  }, []);
 
   function onMove(event: React.PointerEvent<HTMLDivElement>) {
     if (reduced || event.pointerType !== 'mouse') return;
@@ -98,7 +87,7 @@ export function Hero() {
         </div>
 
         <motion.div
-          className={`hero-visual ${interactive ? 'is-interactive' : ''}`}
+          className="hero-visual"
           ref={visualRef}
           onPointerMove={onMove}
           onPointerLeave={() => {
@@ -126,40 +115,17 @@ export function Hero() {
             <span>FORM MEETS FUNCTION.</span>
           </div>
           <div className="sculpture-stage">
-            {!interactive && (
-              <span className="brand-hero-lockup">
-                <Image
-                  className="brand-hero-logo"
-                  src={site.logo}
-                  alt={site.logoAlt}
-                  width={999}
-                  height={423}
-                  priority
-                  sizes="(max-width: 767px) 92vw, 52vw"
-                />
-              </span>
-            )}
-            {interactive && !ready && (
+            <span className="brand-hero-lockup">
               <Image
-                className="sculpture-image"
-                src="/images/hero-sculpture.webp"
-                alt=""
-                width={1024}
-                height={1024}
+                className="brand-hero-logo"
+                src={site.logo}
+                alt={site.logoAlt}
+                width={999}
+                height={423}
+                priority
                 sizes="(max-width: 767px) 92vw, 52vw"
               />
-            )}
-            {canRender && interactive && (
-              <Sculpture
-                active={interactive && ready}
-                onReady={() => setReady(true)}
-                onUnavailable={() => {
-                  setReady(false);
-                  setInteractive(false);
-                  setCanRender(false);
-                }}
-              />
-            )}
+            </span>
           </div>
           <div className="visual-caption" aria-hidden="true">
             <span className="caption-line" />
@@ -169,32 +135,6 @@ export function Hero() {
               <strong>SOLVE. GROW.</strong>
             </span>
           </div>
-          {canRender ? (
-            <button
-              type="button"
-              className="sculpture-toggle"
-              onClick={() => {
-                setReady(false);
-                setInteractive(!interactive);
-              }}
-              aria-pressed={interactive}
-              title={interactive ? 'Return to the JMT Core brand' : 'Explore the optional 3D artwork'}
-            >
-              <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>
-                {interactive ? (ready ? 'BACK TO BRAND' : 'LOADING 3D…') : 'EXPLORE IN 3D'}
-              </span>
-              <MoveUpRight size={13} aria-hidden="true" />
-            </button>
-          ) : (
-            <span
-              className="sculpture-toggle"
-              title="The static JMT Core lockup is shown for reduced-motion or mobile devices"
-            >
-              <Sparkles size={15} strokeWidth={1.5} aria-hidden="true" />
-              <span>STATIC BRAND PREVIEW</span>
-            </span>
-          )}
         </motion.div>
       </div>
       <div className="container hero-bottom">

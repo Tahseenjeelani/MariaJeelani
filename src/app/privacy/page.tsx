@@ -28,7 +28,7 @@ export default function Privacy() {
           <p>
             When you submit a project enquiry, we collect the name, email address, project category
             and description you provide. Business name, approximate budget and timeline are
-            optional. The website also uses a local theme preference stored in your browser.
+            optional.
           </p>
           <h2>Why information is collected</h2>
           <p>
@@ -53,9 +53,8 @@ export default function Privacy() {
           <h2>Cookies and third-party services</h2>
           <p>
             This website does not install analytics or advertising cookies. Fonts and visual assets
-            are served locally. The theme preference is stored in local storage and can be cleared
-            through your browser settings. Any future external integration should be documented here
-            before it is enabled.
+            are served locally. Any future external integration should be documented here before it
+            is enabled.
           </p>
           <h2>Retention and requests</h2>
           <p>

@@ -20,18 +20,33 @@ test('homepage renders featured projects and opens an interactive operations dem
   await expect(dialog).toHaveCount(0);
 });
 
-test('theme switching persists and approach steps are interactive on the About page', async ({
+test('site stays dark without theme controls and approach steps remain interactive', async ({
   page,
 }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('.theme-toggle')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /switch to .* theme/i })).toHaveCount(0);
+
+  await page.evaluate(() => {
+    localStorage.setItem('jmt-theme', 'light');
+    localStorage.setItem('mj-theme', 'light');
+  });
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 13)');
+
   await page.goto('/about');
   await page.getByRole('button', { name: '02 Strategize' }).click();
   await expect(page.getByRole('heading', { name: 'Clarity before complexity.' })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.locator('.theme-toggle')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /switch to .* theme/i })).toHaveCount(0);
 });
 
 test('portfolio filters, search and demos work', async ({ page }) => {
@@ -203,16 +218,6 @@ test('homepage has no critical or serious accessibility violations', async ({ pa
       description: item.description,
       nodes: item.nodes.map((node) => node.target),
     })),
-  ).toEqual([]);
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
-  await page.waitForTimeout(400);
-  const lightResults = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-    .analyze();
-  expect(
-    lightResults.violations.filter(
-      (item) => item.impact === 'critical' || item.impact === 'serious',
-    ),
   ).toEqual([]);
 });
 

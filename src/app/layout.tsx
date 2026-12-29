@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/manrope';
 import './globals.css';
-import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Concierge } from '@/components/Concierge';
@@ -49,23 +48,17 @@ export const viewport: Viewport = {
   themeColor: site.themeColor,
 };
 
-// Read the new key first; the old key is only a one-time preference migration.
-const themeScript = `try{var t=localStorage.getItem('jmt-theme')||localStorage.getItem('mj-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark">
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <ThemeProvider>
-          <Header />
-          {children}
-          <Footer />
-          <Concierge />
-        </ThemeProvider>
+        <Header />
+        {children}
+        <Footer />
+        <Concierge />
       </body>
     </html>
   );
