@@ -13,6 +13,7 @@ import {
   Send,
 } from 'lucide-react';
 import { projectCategories, enquirySchema } from '@/lib/validation';
+import { submitContact } from '@/lib/contact';
 import { serviceCategoryForSlug } from '@/lib/services';
 import { Reveal } from '@/components/ui/Reveal';
 
@@ -47,8 +48,9 @@ function Wizard() {
   const [errors, setErrors] = useState<Errors>({});
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState('');
-  const [success, setSuccess] = useState<{ reference: string; delivery: string } | null>(null);
+  const [success, setSuccess] = useState<{ message: string } | null>(null);
   const startedAt = useRef(Date.now());
+  const submissionRef = useRef(false);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const prefetched = useRef(false);
@@ -135,6 +137,7 @@ function Wizard() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (submissionRef.current) return;
     const parsed = enquirySchema.safeParse({ ...form, startedAt: startedAt.current });
     if (!parsed.success) {
       const next: Errors = {};
@@ -150,31 +153,18 @@ function Wizard() {
       return;
     }
     setErrors({});
+    submissionRef.current = true;
     setPending(true);
     setFailure('');
     try {
-      const response = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(parsed.data),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        if (result.errors) {
-          setErrors(result.errors);
-          const first = Object.keys(result.errors)[0];
-          if (first === 'category' || first === 'description') setStep(0);
-          else if (first) setStep(1);
-        }
-        setFailure(result.error || 'Something went wrong. Please try again.');
-        return;
-      }
-      setSuccess({ reference: result.reference, delivery: result.delivery });
-    } catch {
+      const result = await submitContact(parsed.data);
+      setSuccess({ message: result.message });
+    } catch (error) {
       setFailure(
-        'We couldn’t connect. Your enquiry has not been sent. Please check your connection and try again.',
+        error instanceof Error ? error.message : 'Unable to submit your message. Please try again.',
       );
     } finally {
+      submissionRef.current = false;
       setPending(false);
     }
   }
@@ -200,14 +190,7 @@ function Wizard() {
           <span>ENQUIRY RECEIVED</span>
           <h2>Thank you — your project brief is in.</h2>
           <p>Thank you, {form.name.split(' ')[0]}. Your enquiry has been received.</p>
-          <div className="success-reference">
-            YOUR REFERENCE <strong>{success.reference}</strong>
-          </div>
-          <p className="success-note">
-            {success.delivery === 'webhook'
-              ? 'Your enquiry has been forwarded to the configured project channel.'
-              : 'Your enquiry is saved on this website’s server. Email notifications are not connected in this deployment.'}
-          </p>
+          <p className="success-note">{success.message}</p>
           <button type="button" className="button button-primary" onClick={reset}>
             Start another project brief <ArrowRight size={17} aria-hidden="true" />
           </button>

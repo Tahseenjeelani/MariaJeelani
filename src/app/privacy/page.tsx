@@ -26,22 +26,23 @@ export default function Privacy() {
         <div className="legal-content">
           <h2>What this website collects</h2>
           <p>
-            When you submit a project enquiry, we collect the name, email address, project category
-            and description you provide. Business name, approximate budget and timeline are
-            optional.
+            When you submit a project enquiry, we collect the name, email address, service subject,
+            message and honeypot value you provide. Business name, approximate budget and timeline
+            are optional and are included with the message when supplied. Optional IP address and
+            user-agent storage is disabled by default.
           </p>
           <h2>Why information is collected</h2>
           <p>
-            Enquiry information is used to understand your project requirements and, where a project
-            channel is configured, route your enquiry to the appropriate recipient. Please do not
-            include passwords, financial details or other sensitive information in the form.
+            Enquiry information is used to understand your project requirements and support the
+            administrator-managed response process. Please do not include passwords, financial
+            details or other sensitive information in the form.
           </p>
           <h2>How enquiries are handled</h2>
           <p>
-            Enquiries are validated on the server. They are saved to the configured local storage
-            location or forwarded to a privately configured webhook. This deployment does not send a
-            confirmation email unless an external notification service has been configured by the
-            operator. No public endpoint exposes submitted enquiries.
+            Enquiries are validated by the Render Express backend and saved to Firebase Firestore
+            in the contact_submissions collection. Access requires an authenticated administrator.
+            This integration does not send a confirmation email, and no public endpoint exposes
+            submitted enquiries.
           </p>
           <h2>Interactive previews and the JMT Core guide</h2>
           <p>
@@ -53,16 +54,18 @@ export default function Privacy() {
           <h2>Cookies and third-party services</h2>
           <p>
             This website does not install analytics or advertising cookies. Fonts and visual assets
-            are served locally. Any future external integration should be documented here before it
-            is enabled.
+            are served locally. The approximate visitor counter uses browser tab session storage and
+            sends only a lightweight visit event to the configured backend. Firebase and Render process
+            enquiry and administrator data as described above; any future external integration should
+            be documented here before it is enabled.
           </p>
           <h2>Retention and requests</h2>
           <p>
             Enquiry information should only be retained as long as needed for the project discussion
             and any applicable obligations. To request access, correction or deletion, use the{' '}
-            <Link href="/contact">project enquiry form</Link> and identify the relevant request or
-            enquiry reference. No separate contact address is published until it has been supplied
-            and verified.
+            <Link href="/contact">project enquiry form</Link> and identify the relevant submission
+            by your name, email address and approximate submission date. No separate contact address
+            is published until it has been supplied and verified.
           </p>
           <h2>Changes</h2>
           <p>

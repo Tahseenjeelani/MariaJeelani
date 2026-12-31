@@ -1,209 +1,278 @@
 # JMT Core
 
-A dark-first, responsive corporate website for **JMT Core**, a multidisciplinary business and
-technology solutions company. Built with Next.js App Router, React, TypeScript, Tailwind CSS,
-Framer Motion and a lazy-loaded Three.js artwork experience.
+A permanent-dark, responsive corporate website for **JMT Core**, built with Next.js, React,
+TypeScript, Tailwind CSS and Framer Motion. The site presents current digital services separately
+from future logistics, supply-chain, business-administration and operational-management capabilities.
+Portfolio entries are labelled concept previews with fictional sample data; no clients, testimonials,
+certifications, locations or business results are invented.
 
-The site presents currently available digital services separately from future logistics,
-supply-chain, business-administration and operational-management capabilities. Portfolio entries
-are explicitly labelled concept previews with fictional sample data; no clients, testimonials,
-certifications, office locations or business results are invented.
+## Architecture
+
+- **Frontend:** the existing Next.js App Router application in `src/`.
+- **Backend:** a separate Node.js/Express service in `backend/`, deployed to Render.
+- **Identity and data:** Firebase Authentication for the administrator and Firebase Firestore for
+  contact submissions and aggregate visit statistics.
+- **Private data path:** browser → Render Express → Firebase Admin SDK → Firestore. The frontend never
+  imports the Firebase Admin SDK and never accesses Firestore directly.
+
+The current Next.js application uses server rendering and has a Concierge API route. It is **not** a
+static export. A static-only Firebase Hosting site cannot run this application without a separate
+static-export migration. The Firebase configuration in this repository therefore deploys Firestore
+rules and indexes only; it does not declare an incompatible Hosting public directory.
 
 ## Run locally
 
 Requirements: Node.js **20.11+** (Node 22 recommended) and npm.
 
 ```bash
+# Frontend
 npm ci
 cp .env.example .env.local
-npm run dev
+
+# Separate Render-style backend
+npm ci --prefix backend
+cp backend/.env.example backend/.env
 ```
 
-Open `http://localhost:3000`. The development server binds to `0.0.0.0` so it also works in hosted
-previews.
+Configure the environment values described below, then start both processes in separate terminals:
 
 ```bash
-npm run lint
-npm run typecheck
-npm run test:unit
-npm test
-npm run build
-npm start
+npm run dev                 # Next.js on 0.0.0.0:3000
+npm start --prefix backend  # Express on 0.0.0.0:5000 by default
 ```
 
-`npm test` runs Playwright end-to-end tests and starts a separate server on port 3100. On Linux it
-uses the bundled Chromium binary from `@sparticuz/chromium`; its runtime libraries are extracted to
-the OS temporary directory. On macOS/Windows, run `npx playwright install chromium` once if a
-browser is not already installed. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an existing browser
-binary. The E2E suite covers navigation, permanent dark mode, portfolio filters, demos, enquiry
-submission, the local guide, legal/SEO routes, mobile overflow and accessibility.
+Set `NEXT_PUBLIC_API_URL` to the backend origin, for example `http://localhost:5000` during local
+development. Do not append `/api/contact` to that variable. The backend listens on `process.env.PORT`
+and binds to `0.0.0.0`.
 
 ## Project structure
 
 ```text
 src/
-  app/                    Routes, metadata, API handlers and global styles
-  components/             Homepage, demos, enquiry, guide and reusable UI
-  lib/                    Typed content, branding configuration and integration boundaries
-public/
-  brand/                  Optimized JMT Core transparent lockup and standalone mark
-  images/                 Original artwork and visual assets
-  icon.png                Favicon
-  apple-touch-icon.png    Application icon
-  og-image.png            Social sharing image
-  site.webmanifest        Application identity and icons
-assets/brand/             Authoritative transparent source used by the brand generator
-scripts/                  Brand asset generation and browser test setup
-tests/                    Unit and Playwright end-to-end tests
+  app/admin/              Private admin route and scoped dashboard styles
+  components/admin/       Firebase login and dashboard interface
+  components/             Existing site, enquiry forms and visitor tracker
+  lib/                    Branding, validation and backend integration helpers
+backend/
+  src/config/             Lazy Firebase Admin initialization
+  src/middleware/         Admin token verification, rate limits and safe errors
+  src/routes/             Contact, visit, admin and health endpoints
+  src/services/           Firestore operations and CSV formatting
+  tests/                  Isolated Express/Firestore test-double tests
+  .env.example            Complete backend configuration example
+firestore.rules           Deny all direct client Firestore access
+firestore.indexes.json    Index configuration for the current queries
+firebase.json             Firebase CLI Firestore deployment configuration
+render.yaml               Render Web Service blueprint
 ```
 
-## Branding configuration
+## Branding
 
-`src/lib/site.ts` is the single source of truth for the company name, short name, description,
-logo assets, brand colors, social image and optional contact/social fields. Unknown contact details
-and social profiles are intentionally `null` or empty. Pages use this configuration for visible
-branding and metadata where appropriate.
+`src/lib/site.ts` is the single source of truth for the JMT Core name, description, logo assets,
+colors and optional public contact/social fields. The supplied PNG remains the authoritative logo;
+`npm run brand` regenerates the optimized assets with `scripts/generate-brand.mjs`. The permanent
+dark palette, typography, homepage, hero motion and Business Solutions layout are unchanged by the
+backend integration.
 
-The supplied PNG is the authoritative logo. `scripts/generate-brand.mjs` uses it to create cropped
-transparent PNG and WebP lockups, a standalone mark, favicon/apple icons and the Open Graph image.
-It does not approximate the logo with an inaccurate SVG. Run:
+## Frontend environment variables
 
-```bash
-npm run brand
-```
-
-The generator reads `assets/brand/jmt-core-logo-original.png`; keep that source file when updating
-the brand assets. The logo is flattened raster artwork, so its rings and globe cannot be separated
-and animated independently without damaging the supplied geometry. The site therefore keeps the
-navigation and hero lockup static, respects reduced motion, and preserves the separate optional
-Three.js artwork interaction rather than rotating a distorted approximation.
-
-## Environment variables
-
-Copy `.env.example` to `.env.local`. Never commit real secrets. Only variables prefixed with
-`NEXT_PUBLIC_` are exposed to the browser; all integration credentials remain server-side.
+Copy `.env.example` to `.env.local`. Only `NEXT_PUBLIC_*` values are exposed to the browser.
+Set these values **before** `npm run build`; Next.js inlines `NEXT_PUBLIC_*` values at build time,
+so changing them afterward requires a rebuild and redeployment.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Verified canonical public URL. Leave blank until a production domain is supplied. Canonical links and sitemap URLs are omitted when it is blank. |
-| `ENQUIRY_WEBHOOK_URL` | Optional private endpoint for project enquiries. Receives a JSON POST containing `reference`, `receivedAt`, and validated enquiry fields. |
-| `ENQUIRY_WEBHOOK_TOKEN` | Optional bearer token for the enquiry webhook. Server-side only. |
-| `ENQUIRY_STORAGE_PATH` | Local JSONL storage path. Defaults to `./data/enquiries.jsonl`, which is ignored by Git. Use a persistent volume on Node hosts. |
-| `AI_CONCIERGE_URL` | Optional AI integration endpoint. Receives `{ message, history }` and must return `{ reply: string }`. |
-| `AI_CONCIERGE_TOKEN` | Optional bearer token for the AI endpoint. Server-side only. |
-| `TRUST_PROXY` | Set to `true` only behind a trusted proxy that supplies the real client IP. Defaults to `false`. |
+| `NEXT_PUBLIC_SITE_URL` | Verified canonical public URL. Leave blank until a production domain is supplied. |
+| `NEXT_PUBLIC_API_URL` | Public origin of the Render Express backend, without an endpoint path. |
+| `NEXT_PUBLIC_FIREBASE_API_KEY` | Public Firebase **client** API key for administrator Authentication. |
+| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Public Firebase client auth domain. |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Firebase project ID shared with the backend. |
+| `NEXT_PUBLIC_FIREBASE_APP_ID` | Public Firebase web app ID. |
+| `AI_CONCIERGE_URL` | Optional existing AI integration endpoint. |
+| `AI_CONCIERGE_TOKEN` | Optional server-side token for that AI endpoint. |
+| `TRUST_PROXY` | Existing Next.js proxy setting; use only behind a trusted proxy. |
 
-The Playwright configuration uses `http://127.0.0.1:3100` only as its local test origin so sitemap
-and robots behavior can be tested without inventing a production domain.
+Public Firebase client configuration identifies the web app; it is **not** a service-account
+credential. Never place `FIREBASE_PRIVATE_KEY`, `FIREBASE_SERVICE_ACCOUNT_BASE64`, `ADMIN_UID` or
+other Admin credentials in frontend code or `NEXT_PUBLIC_*` variables.
 
-## Enquiry handling
+## Backend environment variables
 
-The enquiry API validates requests with Zod, checks same-origin requests, limits payload size, uses
-a honeypot and a minimum interaction time, and applies a per-process rate limit. It does not expose
-a public endpoint to read enquiries. Records are written with restrictive file permissions. Errors
-are logged without enquiry contents or credentials. References use the JMT prefix.
+Copy `backend/.env.example` to `backend/.env`. Configure **either** a base64 service account **or**
+the individual credential fields:
 
-- **No webhook configured:** enquiries are saved locally and the UI explicitly says email
-  notifications are not connected.
-- **Webhook configured:** a successful response is acknowledged as forwarded. If the webhook fails,
-  the API falls back to local storage and reports that fallback honestly.
-- **Serverless deployments:** local files are ephemeral. Configure a durable webhook or replace the
-  storage adapter with a database before accepting production enquiries.
-- **Multiple instances:** the current rate limiter is in-memory per process. Use shared rate
-  limiting (for example Redis) if deploying multiple instances. PostgreSQL is not required for the
-  current site.
+| Variable | Purpose |
+| --- | --- |
+| `NODE_ENV`, `PORT` | Runtime mode and listen port. Render supplies `PORT`. |
+| `FIREBASE_SERVICE_ACCOUNT_BASE64` | Base64-encoded Firebase service-account JSON. |
+| `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` | Alternative individual Admin credentials. Escaped `\n` private-key newlines are normalized. |
+| `ADMIN_UID` | Backend-only UID allowed to access protected admin APIs. |
+| `ALLOWED_ORIGINS` | Comma-separated approved browser origins, including Firebase Hosting domains and the future custom domain when known. |
+| `CONTACT_RATE_LIMIT_WINDOW_MS`, `CONTACT_RATE_LIMIT_MAX` | Contact rate limit; defaults to 10 per 15 minutes. |
+| `VISIT_RATE_LIMIT_WINDOW_MS`, `VISIT_RATE_LIMIT_MAX` | Visit rate limit; defaults to 60 per minute. |
+| `ADMIN_RATE_LIMIT_WINDOW_MS`, `ADMIN_RATE_LIMIT_MAX` | Authenticated admin request limit. |
+| `STORE_VISITOR_IP`, `STORE_VISITOR_USER_AGENT` | Optional metadata collection; both default to `false`. |
+| `TRUST_PROXY` | Set to `true` only on Render/a trusted proxy that supplies `X-Forwarded-For`. |
 
-## JMT Core guide / AI integration
+The service account and private key must never be committed. `.gitignore` excludes environment files,
+PEM/key files and service-account JSON files while retaining `.env.example` files.
 
-The guide is explicitly labelled **Local preview / AI not connected** until
-`AI_CONCIERGE_URL` is configured. Local replies explain services, process, budgets, timelines and
-future business expansion. The API boundary supports a private AI backend later; it is not a
-pretend AI service. If the backend fails, the UI falls back to the labelled local guide.
+## Contact integration
 
-## Portfolio integrity
+Both existing forms (`/contact` and `/start-project`) retain their fields, appearance and Zod
+validation. Their submit handlers now call the Render endpoint `POST /api/contact` with:
 
-The three project categories are categories supplied for this website, but detailed project
-information was not supplied. They are clearly labelled **concept previews / sample data**. The
-demos are local browser interactions, not production applications. No client names, logos,
-testimonials, business results or unverified project technologies are claimed. Each reusable
-case-study page explains the concept, requirements, design, engineering, demo functionality and
-missing verified information.
-
-Update `src/lib/projects.ts` with verified content when available. Original project screenshots and
-production integrations can then replace the presentation previews. The communication demo does
-not claim real-time messaging; the education demo does not claim calling functionality.
-
-## Runtime and browser diagnostics
-
-The reported `options.factory` / `undefined.call` stack is a Webpack client-chunk loading failure,
-not a `ProjectCard` rendering error by itself. This repository keeps the client boundary explicit,
-avoids circular project imports and pins Next.js/React versions. The production build and bundled
-Chromium checks exercise the homepage and project demos.
-
-If the error occurs only in a local Chrome installation, use this precise diagnostic procedure:
-
-1. Stop all Next.js development servers and remove `.next`, then run `npm ci && npm run dev`.
-2. In Chrome DevTools, open **Application → Service Workers** and unregister any entry for the local
-   origin. Open **Application → Storage → Clear site data** and hard-reload. Brave and Chrome can
-   have different extension, cache and service-worker state for the same origin.
-3. Check **Network → Disable cache**, then inspect failed `/_next/static/chunks/*.js` requests and
-   the browser console before reloading. A missing or stale chunk can produce this stack even when
-   the server compilation succeeds.
-4. Compare a hard navigation with client-side navigation and test both `npm run dev` and
-   `npm run build && npm start`. Record the Next.js, React and browser versions.
-5. If it persists, temporarily disable Chrome extensions in an incognito profile and compare with
-   Brave. Do not treat a browser switch as the application fix.
-
-No service worker is registered by this application. Actual Chrome, Brave, Edge and Firefox
-verification must be performed on the user's installed browsers; the sandbox Chromium result is not
-a claim about those products.
-
-## Deployment
-
-### Vercel
-
-1. Import the GitHub repository and select the current branch.
-2. Framework preset: **Next.js**. Build command: `npm run build`.
-3. Set `NEXT_PUBLIC_SITE_URL` to the verified public domain and configure a durable enquiry webhook.
-4. Add optional AI environment variables only when a real integration is ready.
-5. Attach the domain and configure DNS in your hosting provider. No DNS credentials are stored in
-   this repository.
-
-### Node.js / Docker / VPS
-
-```bash
-npm ci
-npm run build
-npm start
+```json
+{
+  "name": "Visitor name",
+  "email": "visitor@example.com",
+  "subject": "Selected service",
+  "message": "Description and any optional business, budget and timeline details",
+  "website": ""
+}
 ```
 
-The production server binds to `0.0.0.0:3000`. Set `PORT` if your platform requires another port.
-Mount persistent storage at `ENQUIRY_STORAGE_PATH` (for example `/var/lib/jmt/enquiries.jsonl`) or
-configure the webhook. Place the process behind HTTPS and a trusted reverse proxy. Do not expose
-the storage directory publicly.
+The selected service becomes `subject`. The description remains the first part of `message`; optional
+business name, approximate budget and expected timeline are appended as labeled lines so no useful
+information is discarded. The existing hidden `website` field is the honeypot. Client-supplied
+`startedAt` is not sent or trusted by the backend.
 
-## SEO, accessibility and performance
+The submit button is disabled while a request is pending, a ref guards duplicate submissions, and a
+30-second timeout handles slow network/cold-start responses without automatically retrying a contact
+write. Success is shown only after the backend confirms the Firestore write. Failures preserve the
+entered values and allow retry. The old Next.js `/api/enquiry` local-file/webhook handler has been
+removed.
 
-- Semantic landmarks and headings, skip link, keyboard navigation, labelled forms and native modal
-  focus handling.
-- Dark mode is permanently enabled; no light-theme preference is stored or used.
-- Reduced-motion preferences disable entrance and continuous animations.
-- Local variable fonts, optimized WebP/PNG brand assets, Next.js Image optimization, and
-  scroll-triggered motion without hiding content from non-JavaScript users.
-- Unique page metadata, Open Graph/Twitter image, Organization JSON-LD, sitemap and robots routes.
-  Absolute canonical/sitemap URLs require a verified `NEXT_PUBLIC_SITE_URL`.
-- Security headers, server-side validation, same-origin checks, request size limits and no
-  hardcoded secrets.
+The backend validates required fields, email format, lengths and a 16 KB JSON body limit, applies a
+honeypot and per-IP rate limit, and writes `contact_submissions` with a Firestore server timestamp.
+IP and user-agent fields are stored only when explicitly enabled. Successful and error responses use
+`{ success, message }`; internal errors and stack traces are not returned.
 
-## Outstanding before a public business launch
+## Administrator dashboard
 
-- Supply a verified production domain for canonical URLs, sitemap and robots output.
-- Supply verified contact email/phone and social profiles if they should appear in the footer. No
-  contact details or accounts have been invented.
-- Configure a durable enquiry delivery channel and, if desired, a real AI backend.
-- Confirm final legal wording and privacy/retention requirements for the operating business.
-- Connect the domain and hosting account; DNS/hosting credentials were not provided.
-- Verify Chrome, Brave, Edge and Firefox on the target devices, including development and production
-  modes.
-- Logistics Technology, Supply Chain Solutions, Business Administration Solutions and Operational
-  Management Systems remain **Coming Soon**, not operational divisions.
+`/admin` is not linked from the public header or footer. It shows a dedicated email/password login
+when signed out and the dashboard after Firebase Authentication succeeds. There is no public admin
+registration. The dashboard includes:
+
+- Real total visits, total submissions and recent submissions from protected API responses.
+- A responsive submissions table with newest-first cursor-based **Load more** pagination.
+- Loading, empty, error and refresh states.
+- A text-only submission detail view that preserves message line breaks.
+- Explicit delete confirmation, authenticated deletion, refreshed totals and notifications.
+- An authenticated **Download CSV** request using the Firebase ID token; the browser does not use a
+  public CSV URL.
+- Logout and expired-session handling. Every protected API request verifies the ID token and the
+  configured `ADMIN_UID` on the backend.
+
+The CSV endpoint exports the complete newest-first dataset, not only the current table page. It
+quotes commas, quotes, multiline text and Unicode, and prefixes spreadsheet-formula-like values to
+reduce formula injection risk. Optional IP/user-agent columns appear only when their collection is
+enabled.
+
+## Visitor tracking
+
+`VisitorTracker` sends a lightweight `fetch(..., { keepalive: true })` request to `POST /api/visit`
+on public pages only. It does not block rendering or navigation and does not track `/admin` activity.
+A tab session is marked counted only after the backend accepts the request. `sessionStorage` provides
+the normal one-visit-per-tab-session behavior; an in-flight/module guard prevents duplicate React
+Strict Mode or remount requests. If storage is unavailable, an in-memory tab guard is used and the
+counter remains approximate.
+
+The total is stored atomically in `stats/site_visits` using Firestore `FieldValue.increment(1)` and a
+server timestamp. It is not stored in local files or server memory. This is an approximate session
+counter, **not a unique-person counter**. Counting every page load is an alternative strategy but is
+not enabled by default. Daily `visits_by_day` statistics and the optional seven-day chart are also
+not enabled, avoiding additional reads and writes.
+
+## Firestore data and security
+
+- `contact_submissions`: `name`, `email`, `subject`, `message`, server `createdAt`, and optional `ip`
+  / `userAgent`.
+- `stats/site_visits`: atomic `count` and server `updatedAt`.
+- `visits_by_day`: reserved by the design but not written by this implementation.
+
+All direct client reads and writes are denied by `firestore.rules`, including future collections.
+Firebase Admin SDK access through Render bypasses those client rules; no public Firestore access
+should be enabled. Current list/recent queries use `createdAt` descending order and document-snapshot
+cursors, so the automatic single-field index is sufficient and `firestore.indexes.json` intentionally
+contains no composite indexes. If a future query needs a composite index, add it there and deploy it
+with Firebase CLI.
+
+## Tests
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:unit
+npm --prefix backend test
+npm test
+npm run build
+```
+
+The backend tests use an isolated in-memory Firestore test double to exercise Express validation,
+rate limits, authentication middleware, pagination, deletion, statistics, CSV escaping and concurrent
+atomic increments. They do not require or claim access to a real Firebase project. Browser tests use
+local API route mocks for contact and visit requests; they do not simulate a production delivery.
+Real Firebase Authentication, Firestore writes, Render deployment and live CSV downloads require the
+manual configuration and checks below.
+
+## Firebase Console setup
+
+1. Create or select a Firebase project and enable **Cloud Firestore**.
+2. Enable **Authentication → Sign-in method → Email/Password**.
+3. Create the designated administrator user in Authentication and copy its UID into the backend
+   `ADMIN_UID` variable. Do not enable public registration.
+4. In **Project settings → Service accounts**, generate a new private key. Use either its base64 JSON
+   for `FIREBASE_SERVICE_ACCOUNT_BASE64` or the individual project ID/client email/private key fields.
+   Store the key only in Render secret environment variables.
+5. Set the same project ID in the frontend Firebase client configuration and backend configuration.
+6. Deploy the deny-all rules and indexes with Firebase CLI:
+
+   ```bash
+   firebase deploy --only firestore:rules,firestore:indexes
+   ```
+
+7. In Firebase Hosting, add the approved site origins to backend `ALLOWED_ORIGINS`, including the
+   default `PROJECT_ID.web.app`, alternate `PROJECT_ID.firebaseapp.com`, and future custom domain when
+   supplied. Do not use a production wildcard.
+8. Configure the frontend `NEXT_PUBLIC_API_URL` and public Firebase client variables. Keep all Admin
+   credentials on Render.
+9. Test a contact submission, administrator login/logout, submission detail/deletion, authenticated
+   CSV download and visitor tracking. Confirm Firestore contains only real test data and remove test
+   records afterward.
+
+## Render deployment
+
+`render.yaml` defines a free-plan Web Service with `rootDir: backend`, lockfile-based `npm ci`,
+`npm start`, and `/api/health` health checking. If the Blueprint cannot provision the requested plan,
+create the Web Service manually instead:
+
+1. Connect the repository and select `backend` as the root directory.
+2. Use Node, build command `npm ci`, start command `npm start`, and health check `/api/health`.
+3. Set `NODE_ENV=production`, `TRUST_PROXY=true`, and all Firebase/Admin/origin/rate-limit variables
+   as secret or plain environment values as appropriate. Render provides `PORT`; do not hardcode it.
+4. Deploy and verify `GET /api/health` returns `{ "success": true, "status": "ok" }` without exposing
+   configuration.
+5. Set the frontend backend URL to the Render service origin and test from an approved website origin.
+
+The Express process has no local persistent database or filesystem dependency. Render cold starts can
+cause the frontend's bounded wait to expire; the form remains intact and can be retried. In-memory
+rate limits reset when a free instance restarts and are not shared between instances. Firestore usage,
+Render plan availability and Firebase Spark quotas remain subject to their current limits. No paid
+worker, Cloud Function, keep-alive service or external database is required by this implementation.
+
+## Firebase Hosting compatibility
+
+The existing Next.js app is SSR, not `output: 'export'`, and retains its Concierge API. Firebase Hosting
+static files alone cannot serve that application. Keep the frontend on a Next-compatible Node host for
+this implementation, or approve a separate static-export migration that also moves the Concierge API.
+`firebase.json` is intentionally limited to Firestore rules/indexes; no incompatible Hosting routing
+or public directory has been added. Private backend operations remain on Render in either case.
+
+## Existing guides and diagnostics
+
+The JMT Core guide remains an explicitly labelled local preview until `AI_CONCIERGE_URL` is configured.
+Portfolio demonstrations remain local sample-data interactions. The reported Webpack
+`options.factory` / `undefined.call` issue is not hidden or assumed to be a ProjectCard error; use the
+existing Chrome development/production diagnostic procedure when it occurs. Actual Chrome, Brave,
+Edge and Firefox verification must be performed on the user's installed browsers.

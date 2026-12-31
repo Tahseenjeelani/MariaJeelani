@@ -1,6 +1,4 @@
 import { defineConfig, devices } from '@playwright/test';
-import os from 'node:os';
-import path from 'node:path';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -40,8 +38,14 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
     env: {
-      ENQUIRY_STORAGE_PATH: path.join(os.tmpdir(), 'jmt-enquiry-tests.jsonl'),
       NEXT_PUBLIC_SITE_URL: 'http://127.0.0.1:3100',
+      // Browser tests intercept this local API origin; no production backend is hardcoded.
+      NEXT_PUBLIC_API_URL: 'http://127.0.0.1:3100',
+      // Dummy public client settings let the admin UI run against intercepted Auth/API fixtures.
+      NEXT_PUBLIC_FIREBASE_API_KEY: 'browser-test-api-key',
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: 'browser-test.firebaseapp.com',
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: 'browser-test-project',
+      NEXT_PUBLIC_FIREBASE_APP_ID: 'browser-test-app-id',
     },
   },
 });

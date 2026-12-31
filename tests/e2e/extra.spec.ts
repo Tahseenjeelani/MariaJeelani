@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/visit', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Visit recorded.' }),
+    }),
+  );
+});
+
 test('hero shows the JMT Core lockup without a 3D mode control', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.brand-hero-logo')).toBeVisible();
@@ -46,6 +56,71 @@ test('business solution tiles have equal dimensions at each responsive breakpoin
   }
 });
 
+test('visitor tracking is session-based and excludes admin routes', async ({ page }) => {
+  let visits = 0;
+  await page.unroute('**/api/visit');
+  await page.route('**/api/visit', (route) => {
+    visits += 1;
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Visit recorded.' }),
+    });
+  });
+
+  await page.goto('/');
+  await expect.poll(() => visits).toBe(1);
+  await page.reload();
+  await page.waitForTimeout(250);
+  expect(visits).toBe(1);
+  await page.goto('/about');
+  await page.waitForTimeout(250);
+  expect(visits).toBe(1);
+
+  await page.goto('/admin');
+  await expect(page.locator('.site-header')).toHaveCount(0);
+  await expect(page.locator('.site-footer')).toHaveCount(0);
+  await page.waitForTimeout(250);
+  expect(visits).toBe(1);
+
+  await page.evaluate(() => window.sessionStorage.clear());
+  await page.goto('/');
+  await expect.poll(() => visits).toBe(2);
+});
+
+test('visitor tracking does not count rejected or unconfirmed responses', async ({ page }) => {
+  let attempts = 0;
+  await page.unroute('**/api/visit');
+  await page.route('**/api/visit', (route) => {
+    attempts += 1;
+    const body = attempts === 1
+      ? { success: false, message: 'Try again later.' }
+      : attempts === 2
+        ? {}
+        : { success: true, message: 'Visit recorded.' };
+    return route.fulfill({
+      status: attempts === 1 ? 503 : 200,
+      contentType: 'application/json',
+      body: JSON.stringify(body),
+    });
+  });
+
+  await page.goto('/');
+  await expect.poll(() => attempts).toBe(1);
+  expect(await page.evaluate(() => sessionStorage.getItem('jmt-core-visit-recorded'))).toBeNull();
+  await page.reload();
+  await expect.poll(() => attempts).toBe(2);
+  expect(await page.evaluate(() => sessionStorage.getItem('jmt-core-visit-recorded'))).toBeNull();
+  await page.reload();
+  await expect.poll(() => attempts).toBe(3);
+  await expect.poll(() =>
+    page.evaluate(() => sessionStorage.getItem('jmt-core-visit-recorded')),
+  ).toBe('true');
+  await page.reload();
+  await page.waitForTimeout(250);
+  expect(attempts).toBe(3);
+});
+
 test('homepage client chunks and project cards load without runtime errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -59,30 +134,4 @@ test('homepage client chunks and project cards load without runtime errors', asy
   await page.getByRole('button', { name: 'Launch Business Operations PWA demo' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   expect(errors).toEqual([]);
-});
-
-test('API rejects cross-origin requests, malformed bodies and honeypot submissions', async ({
-  request,
-}) => {
-  const crossOrigin = await request.post('/api/enquiry', {
-    headers: { Origin: 'https://untrusted.example' },
-    data: {},
-  });
-  expect(crossOrigin.status()).toBe(403);
-  const malformed = await request.post('/api/enquiry', {
-    headers: { 'Content-Type': 'application/json' },
-    data: '{invalid',
-  });
-  expect(malformed.status()).toBe(400);
-  const honeypot = await request.post('/api/enquiry', {
-    data: {
-      name: 'Sample Person',
-      email: 'sample@example.com',
-      category: 'website',
-      description: 'A sample project description for honeypot testing.',
-      website: 'spam.example',
-      startedAt: Date.now() - 10000,
-    },
-  });
-  expect(honeypot.status()).toBe(400);
 });

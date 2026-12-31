@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/manrope';
 import './globals.css';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { Concierge } from '@/components/Concierge';
+import { SiteChrome } from '@/components/SiteChrome';
 import { canonical, site, socialImages } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -55,10 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <Header />
-        {children}
-        <Footer />
-        <Concierge />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

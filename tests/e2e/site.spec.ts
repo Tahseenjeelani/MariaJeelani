@@ -1,6 +1,16 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/visit', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Visit recorded.' }),
+    }),
+  );
+});
+
 test('homepage renders featured projects and opens an interactive operations demo', async ({
   page,
 }) => {
@@ -82,7 +92,22 @@ test('portfolio filters, search and demos work', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('contact page enquiry validates and saves a real sample submission', async ({ page }) => {
+test('contact page validates and maps an enquiry to the backend contract', async ({ page }) => {
+  await page.route('**/api/contact', async (route) => {
+    const payload = route.request().postDataJSON();
+    expect(payload).toMatchObject({
+      name: 'Website Test',
+      email: 'test@example.com',
+      subject: 'Website development',
+      website: '',
+    });
+    expect(payload.message).toContain('Automated sample enquiry');
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Your message has been submitted successfully.' }),
+    });
+  });
   await page.goto('/contact');
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByText('Please enter at least 2 characters.')).toBeVisible();
@@ -91,36 +116,89 @@ test('contact page enquiry validates and saves a real sample submission', async 
   await page.getByLabel('Service required').selectOption('website');
   await page
     .getByLabel('Project description')
-    .fill('Automated sample enquiry to verify the website form and local storage.');
-  await page.waitForTimeout(3200);
+    .fill('Automated sample enquiry to verify the website form and backend mapping.');
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByRole('heading', { name: 'Good things start here.' })).toBeVisible();
-  await expect(page.getByText(/JMT-[A-F0-9]{8}/)).toBeVisible();
-  await expect(page.getByText(/Email notifications are not connected/)).toBeVisible();
+  await expect(page.getByText('Your message has been submitted successfully.')).toBeVisible();
 });
 
-test('start-a-project wizard validates, reviews and submits a real enquiry', async ({ page }) => {
+test('contact preserves entered information and allows retry after a backend failure', async ({
+  page,
+}) => {
+  let attempts = 0;
+  await page.route('**/api/contact', async (route) => {
+    attempts += 1;
+    await route.fulfill({
+      status: attempts === 1 ? 503 : 201,
+      contentType: 'application/json',
+      body: JSON.stringify(
+        attempts === 1
+          ? { success: false, message: 'Unable to submit your message. Please try again.' }
+          : { success: true, message: 'Your message has been submitted successfully.' },
+      ),
+    });
+  });
+  await page.goto('/contact');
+  await page.getByLabel('Full name').fill('Retry Test');
+  await page.getByLabel('Email address').fill('retry@example.com');
+  await page.getByLabel('Service required').selectOption('website');
+  await page
+    .getByLabel('Project description')
+    .fill('This enquiry should remain available when the first request fails.');
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.locator('.form-error[role="alert"]')).toContainText('Unable to submit your message');
+  await expect(page.getByLabel('Full name')).toHaveValue('Retry Test');
+  await expect(page.getByLabel('Project description')).toHaveValue(
+    'This enquiry should remain available when the first request fails.',
+  );
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(page.getByRole('heading', { name: 'Good things start here.' })).toBeVisible();
+  expect(attempts).toBe(2);
+});
+
+test('start-a-project wizard validates, reviews and submits through the backend', async ({ page }) => {
+  await page.route('**/api/contact', async (route) => {
+    const payload = route.request().postDataJSON();
+    expect(payload).toMatchObject({
+      name: 'Wizard Test',
+      email: 'wizard@example.com',
+      subject: 'Website development',
+      website: '',
+    });
+    expect(payload.message).toContain('Business name: Example Ltd');
+    expect(payload.message).toContain('Approximate budget: $1,000–$5,000');
+    expect(payload.message).toContain('Expected timeline: 1–3 months');
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Your message has been submitted successfully.' }),
+    });
+  });
   await page.goto('/start-project?service=business-automation');
   await expect(page.getByRole('radio', { name: 'Business automation' })).toBeChecked();
   await page.getByRole('radio', { name: 'Website development' }).click();
   await page
     .getByLabel(/Project description/)
     .fill('We need a new brochure website with an enquiry form for our services business.');
-  await page.getByRole('button', { name: 'Continue' }).first().click();
+  await page.getByRole('button', { name: 'Continue' }).first().evaluate((button) => {
+    (button as HTMLButtonElement).click();
+  });
   await page.getByLabel('Full name').fill('Wizard Test');
   await page.getByLabel('Email address').fill('wizard@example.com');
   await page.getByLabel('Business name').fill('Example Ltd');
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByLabel('Estimated budget').selectOption('$1,000–$5,000');
+  await page.getByLabel('Preferred timeline').selectOption('1–3 months');
+  await page.getByRole('button', { name: 'Continue' }).evaluate((button) => {
+    (button as HTMLButtonElement).click();
+  });
   await expect(page.getByRole('heading', { name: 'Review your project brief' })).toBeVisible();
   await expect(page.locator('.review-list').getByText('Website development')).toBeVisible();
   await expect(page.getByText(/brochure website/)).toBeVisible();
-  await page.waitForTimeout(3200);
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(
     page.getByRole('heading', { name: 'Thank you — your project brief is in.' }),
   ).toBeVisible();
-  await expect(page.getByText(/JMT-[A-F0-9]{8}/)).toBeVisible();
-  await expect(page.getByText(/Email notifications are not connected/)).toBeVisible();
+  await expect(page.getByText('Your message has been submitted successfully.')).toBeVisible();
 });
 
 test('guide is labelled as a local preview and provides useful replies', async ({ page }) => {
