@@ -94,7 +94,7 @@ export const services: Service[] = [
       {
         question: 'Can enquiries come straight to us?',
         answer:
-          'The enquiry form can deliver to a webhook endpoint you control (for example an email service or CRM). Until that is connected, the site stores enquiries on the server and tells visitors honestly that email is not yet connected.',
+          'Enquiries are sent to the configured Render backend and saved in Firebase Firestore. Access is restricted to the administrator dashboard; no public enquiry reader or email delivery is implied.',
       },
     ],
     relatedProjects: ['education-portal', 'communication-platform'],
